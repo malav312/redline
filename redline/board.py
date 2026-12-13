@@ -14,7 +14,8 @@ def _board(*args, dry_run):
     if dry_run:
         print(shlex.join(command))
         return None
-    return subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE).stdout
+    return subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE,
+                          stdin=subprocess.DEVNULL, timeout=120).stdout
 
 
 def _task_id(output):

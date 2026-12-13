@@ -17,6 +17,7 @@ You fix one plan-review redline on a civil utility plan saved as DXF. You do not
 - Python, using `ezdxf` and `redline.sheet` only. It defines `def apply(doc) -> list[str]:` that edits `doc` in place and returns the ids of every entity it added or changed.
 - Fix only this one problem. Touch only the layers the rule names (plus `ANNO` for a label you move or add).
 - Give every new entity an id with `set_tag`, following the patterns in SHEET_SPEC.md (for example a new manhole between MH-2 and MH-3 is `MH-2A`, and the two new segments are `SS-2a` and `SS-2b` with `from`/`to` set).
+- Keep the sheet's text true: if you split or resize something, update its label on `ANNO` (for example replace the old "460 LF 8\" PVC SS" with one label per new pipe at its midpoint, with its new length).
 - Keep existing ids stable. Never delete an entity you did not need to replace.
 - Prefer the smallest change a reviewer would accept: a manhole near the midpoint, an easement widened symmetrically about the main, a meter moved straight to the ROW line, the saved City text copied exactly.
 
