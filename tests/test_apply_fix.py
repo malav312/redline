@@ -76,3 +76,13 @@ def test_engineer_response_needs_no_sheet(tmp_path):
     ))
     assert verdict == {"accepted": False, "needs_engineer": "Move the water main?"}
     assert not output.exists()
+
+
+def test_unwrap_droid_exec_output():
+    from redline.apply_fix import unwrap
+    inner = {"rule": "MH_SPACING", "script": "def apply(doc):\n    return []\n", "summary": "x"}
+    wrapped = {"type": "result", "is_error": False,
+               "result": "```json\n" + json.dumps(inner) + "\n```"}
+    assert unwrap(wrapped) == inner
+    assert unwrap(inner) == inner
+    assert unwrap({"result": json.dumps({"rule": "WS_SEPARATION", "needs_engineer": "?"})})["needs_engineer"] == "?"

@@ -26,8 +26,31 @@ def instance(result):
     return rule, ids[-1] if rule == "MH_SPACING" else ids[0]
 
 
+def unwrap(raw):
+    """Return the redline-fixer JSON, whether given bare or inside `droid exec -o json` output.
+
+    `droid exec -o json` prints {"type": "result", "result": "<the model's text>", ...};
+    the model's text is the fixer JSON, sometimes inside a ```json fence.
+    """
+    if "script" in raw or "needs_engineer" in raw:
+        return raw
+    if raw.get("is_error") in (True, "True", "true"):
+        raise ValueError(f"droid run failed: {str(raw.get('result'))[:300]}")
+    text = str(raw.get("result", "")).strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else ""
+        text = text.rsplit("```", 1)[0]
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("droid output has no JSON object in its result")
+    inner = json.loads(text[start:end + 1])
+    if "script" not in inner and "needs_engineer" not in inner:
+        raise ValueError("droid JSON has neither 'script' nor 'needs_engineer'")
+    return inner
+
+
 def apply_fix(source, response, output):
-    droid = json.loads(response.read_text())
+    droid = unwrap(json.loads(response.read_text()))
     if "needs_engineer" in droid:
         return {"accepted": False, "needs_engineer": droid["needs_engineer"]}
     if source.resolve() == output.resolve():
