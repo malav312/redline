@@ -11,8 +11,13 @@ def test_export_saved_review(tmp_path):
     out.mkdir()
     base = tmp_path / "original.dxf"
     doc = build()
+    meter = find(doc, "M-4")
+    label = doc.modelspace().add_text("OLD", dxfattribs={"layer": "ANNO", "insert": meter.dxf.insert})
+    distant = doc.modelspace().add_text("OLD", dxfattribs={"layer": "ANNO", "insert": (900, 75)})
     doc.saveas(base)
-    find(doc, "M-4").translate(0, -16, 0)
+    meter.translate(0, -16, 0)
+    label.dxf.text = "NEW"
+    distant.dxf.text = "UNRELATED"
     doc.saveas(tmp_path / "plan_v1.dxf")
     (tmp_path / "response_letter.md").write_text("Fixture letter")
     changes, tasks = [], []
@@ -29,7 +34,11 @@ def test_export_saved_review(tmp_path):
         if i == 1:
             droid = dict(rule=rule, script="def apply(doc): pass", summary="Moved meter")
             (folder / "verdict.json").write_text(json.dumps(dict(accepted=True, regressions=[])))
-        (folder / "droid.json").write_text(json.dumps({"result": json.dumps(droid)}))
+        raw = {"result": json.dumps(droid), "duration_ms": 100 * i, "num_turns": 1,
+               "session_id": f"session-{i}", "usage": {"input_tokens": 10, "cache_read_input_tokens": 20,
+               "cache_creation_input_tokens": 3, "thinking_tokens": 7, "output_tokens": 12,
+               "by_model": {"fixture-model": {}}}}
+        (folder / "droid.json").write_text(json.dumps(raw))
     (tmp_path / "changes.json").write_text(json.dumps(changes))
     (tmp_path / "tasks.json").write_text(json.dumps(tasks))
     (out / "summary.json").write_text(json.dumps({"items": tasks}))
@@ -40,6 +49,21 @@ def test_export_saved_review(tmp_path):
         l, t, r, b = item["box"]
         assert 0 <= l < r <= 1 and 0 <= t < b <= 1
     fixed, pending = review["items"]
+    assert review["run"] == {"droids": 2, "total_duration_ms": 300, "longest_ms": 200,
+                             "output_tokens": 24, "gateway": None, "board_channel": None}
+    assert fixed["droid"] == {"model": "fixture-model", "input_tokens": 33, "thinking_tokens": 7,
+                              "output_tokens": 12, "session_id": "session-1", "duration_ms": 100,
+                              "num_turns": 1}
+    assert fixed["board"] == {"task_id": "1", "channel": None, "state": None, "agent": "redline-fixer"}
+    assert fixed["sandbox"] == {"accepted": True, "regressions": 0, "rules_checked": 6,
+                                "runner": "Vercel Sandbox"}
+    assert [(line["op"], line["id"], line["layer"], line["text"]) for line in fixed["diff"]] == [
+        ("-", "M-4", "W-METER", "meter M-4 (lot 4) at (395.0, 75.0), 15.0 ft outside the ROW"),
+        ("-", "", "ANNO", 'label "OLD"'),
+        ("+", "M-4", "W-METER", "meter M-4 (lot 4) at (395.0, 59.0), 0.0 ft outside the ROW"),
+        ("+", "", "ANNO", 'label "NEW"'),
+    ]
+    assert pending["diff"] == [] and pending["sandbox"] is None
     assert fixed["verdict"] == {"accepted": True, "regressions": 0}
     assert fixed["script"] == "def apply(doc): pass"
     assert pending["needs_engineer"] == "Which alignment?" and pending["verdict"] is None

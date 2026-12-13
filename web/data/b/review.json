@@ -59,7 +59,84 @@
         0.4015081563558018,
         0.5339220961515966,
         0.44571264870248667
-      ]
+      ],
+      "diff": [
+        {
+          "op": "-",
+          "id": "SS-2",
+          "layer": "SS-MAIN",
+          "text": "8\" PVC  MH-2 → MH-3  510.0 ft"
+        },
+        {
+          "op": "-",
+          "id": "",
+          "layer": "ANNO",
+          "text": "label \"510 LF 8\" PVC SS\""
+        },
+        {
+          "op": "+",
+          "id": "MH-2A",
+          "layer": "SS-MH",
+          "text": "manhole MH-2A at (585.0, 22.0)"
+        },
+        {
+          "op": "+",
+          "id": "SS-2a",
+          "layer": "SS-MAIN",
+          "text": "8\" PVC  MH-2 → MH-2A  255.0 ft"
+        },
+        {
+          "op": "+",
+          "id": "SS-2b",
+          "layer": "SS-MAIN",
+          "text": "8\" PVC  MH-2A → MH-3  255.0 ft"
+        },
+        {
+          "op": "+",
+          "id": "LBL-SS-2a",
+          "layer": "ANNO",
+          "text": "label \"255 LF 8\" PVC SS\""
+        },
+        {
+          "op": "+",
+          "id": "LBL-SS-2b",
+          "layer": "ANNO",
+          "text": "label \"255 LF 8\" PVC SS\""
+        },
+        {
+          "op": " ",
+          "id": "MH-2",
+          "layer": "SS-MH",
+          "text": "manhole MH-2 at (330.0, 22.0)"
+        },
+        {
+          "op": " ",
+          "id": "MH-3",
+          "layer": "SS-MH",
+          "text": "manhole MH-3 at (840.0, 22.0)"
+        }
+      ],
+      "droid": {
+        "model": "claude-opus-5-5",
+        "duration_ms": 93387,
+        "output_tokens": 11059,
+        "thinking_tokens": 8320,
+        "input_tokens": 20895,
+        "session_id": "6ff2abe2-7bba-44b2-a965-07b21d7de399",
+        "num_turns": 1
+      },
+      "board": {
+        "task_id": "msg_9739e7d2-3397-4b64-8ca0-4f72a641d2e7_1",
+        "channel": "redline-b",
+        "state": "completed",
+        "agent": "redline-fixer"
+      },
+      "sandbox": {
+        "accepted": true,
+        "regressions": 0,
+        "rules_checked": 6,
+        "runner": "Vercel Sandbox"
+      }
     },
     {
       "rule": "ESMT_WIDTH",
@@ -115,7 +192,54 @@
         0.4415204678362573,
         0.659667797403205,
         0.8893505694059711
-      ]
+      ],
+      "diff": [
+        {
+          "op": "-",
+          "id": "ESMT-1",
+          "layer": "SS-ESMT",
+          "text": "easement ESMT-1  25.0 ft wide"
+        },
+        {
+          "op": "+",
+          "id": "ESMT-1",
+          "layer": "SS-ESMT",
+          "text": "easement ESMT-1  30.0 ft wide"
+        },
+        {
+          "op": "+",
+          "id": "ESMT-1-LBL",
+          "layer": "ANNO",
+          "text": "label \"30' SS ESMT\""
+        },
+        {
+          "op": " ",
+          "id": "SS-4",
+          "layer": "SS-MAIN",
+          "text": "12\" PVC  MH-4 → MH-5  282.0 ft"
+        }
+      ],
+      "droid": {
+        "model": "claude-opus-5-5",
+        "duration_ms": 57882,
+        "output_tokens": 6678,
+        "thinking_tokens": 4880,
+        "input_tokens": 20915,
+        "session_id": "8e26939a-45bb-4535-9ca9-b463ee61c276",
+        "num_turns": 1
+      },
+      "board": {
+        "task_id": "msg_a37a6cef-8dd8-4bad-91f2-4423ce13354d_1",
+        "channel": "redline-b",
+        "state": "completed",
+        "agent": "redline-fixer"
+      },
+      "sandbox": {
+        "accepted": true,
+        "regressions": 0,
+        "rules_checked": 6,
+        "runner": "Vercel Sandbox"
+      }
     },
     {
       "rule": "METER_AT_ROW",
@@ -168,7 +292,42 @@
         0.3314866112650046,
         0.1932389753187507,
         0.3791935980301631
-      ]
+      ],
+      "diff": [
+        {
+          "op": "-",
+          "id": "M-2",
+          "layer": "W-METER",
+          "text": "meter M-2 (lot 2) at (255.0, 69.0), 9.0 ft outside the ROW"
+        },
+        {
+          "op": "+",
+          "id": "M-2",
+          "layer": "W-METER",
+          "text": "meter M-2 (lot 2) at (255.0, 59.0), 0.0 ft outside the ROW"
+        }
+      ],
+      "droid": {
+        "model": "claude-opus-5-5",
+        "duration_ms": 14946,
+        "output_tokens": 1540,
+        "thinking_tokens": 855,
+        "input_tokens": 20860,
+        "session_id": "af0dea6b-db76-4d0d-becd-46378c4ef21f",
+        "num_turns": 1
+      },
+      "board": {
+        "task_id": "msg_b7396871-e6de-4d6f-9181-d821a2b96c51_1",
+        "channel": "redline-b",
+        "state": "completed",
+        "agent": "redline-fixer"
+      },
+      "sandbox": {
+        "accepted": true,
+        "regressions": 0,
+        "rules_checked": 6,
+        "runner": "Vercel Sandbox"
+      }
     },
     {
       "rule": "PERMIT_BLOCK",
@@ -221,7 +380,36 @@
         0.47229916897506924,
         0.11282021289039652,
         0.5532406445135601
-      ]
+      ],
+      "diff": [
+        {
+          "op": "+",
+          "id": "STAMP-SEWER",
+          "layer": "STAMPS",
+          "text": "public sewer permit block: \"Public Sewer Collection / Extension System Raleigh Water con\""
+        }
+      ],
+      "droid": {
+        "model": "claude-opus-5-5",
+        "duration_ms": 27377,
+        "output_tokens": 2970,
+        "thinking_tokens": 1960,
+        "input_tokens": 20975,
+        "session_id": "0e879cc7-be6b-4f97-847d-b4f5ff8c6211",
+        "num_turns": 1
+      },
+      "board": {
+        "task_id": "msg_430466c0-12a7-4bbf-a44d-5a6624ff89dd_1",
+        "channel": "redline-b",
+        "state": "completed",
+        "agent": "redline-fixer"
+      },
+      "sandbox": {
+        "accepted": true,
+        "regressions": 0,
+        "rules_checked": 6,
+        "runner": "Vercel Sandbox"
+      }
     }
   ],
   "counts": {
@@ -233,5 +421,13 @@
   "dxf": "data/b/plan_b_v1.dxf",
   "letter": "data/b/response_letter.md",
   "sheet": "C-4.1",
+  "run": {
+    "droids": 4,
+    "total_duration_ms": 193592,
+    "longest_ms": 93387,
+    "output_tokens": 22247,
+    "gateway": null,
+    "board_channel": "redline-b"
+  },
   "aspect": 2.6312711603570333
 }
