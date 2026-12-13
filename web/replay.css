@@ -1,0 +1,100 @@
+.rr-dialog, .rr-demo, .rr-launch {
+  --rr-ink: #242322;
+  --rr-red: #d1242f;
+  --rr-line: #d6d6d1;
+  --rr-mono: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--rr-ink);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+.rr-dialog *, .rr-demo *, .rr-dialog, .rr-launch { box-sizing: border-box }
+.rr-dialog [hidden] { display: none !important }
+.rr-dialog {
+  position: fixed; inset: 0; width: min(1480px, 96vw); max-width: none;
+  max-height: 95dvh; margin: auto; padding: 0; border: 1px solid #aaa9a4;
+  border-radius: 7px; background: #f5f5f3; box-shadow: 0 16px 70px #0003;
+  overscroll-behavior: contain;
+}
+.rr-dialog::backdrop { background: rgb(33 34 31 / 57%) }
+.rr-head, .rr-foot { background: white }
+.rr-head, .rr-band, .rr-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+.rr-head { padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--rr-line) }
+.rr-kicker, .rr-band span, .rr-sheet-state, .rr-delta, .rr-marker, .rr-status, .rr-detail {
+  font-family: var(--rr-mono);
+}
+.rr-kicker, .rr-band span, .rr-sheet-state { font-size: .73rem; letter-spacing: .08em; text-transform: uppercase }
+.rr-kicker { margin: 0 0 .35rem; color: #625e59 }
+.rr-heading { margin: 0; font-size: clamp(1.35rem, 2.25vw, 2.3rem); line-height: 1.14; letter-spacing: -.045em }
+.rr-dialog button, .rr-launch {
+  font: 600 .86rem/1.25 system-ui, sans-serif; padding: .6rem .9rem; border: 1px solid #aaa9a4;
+  border-radius: 4px; background: white; color: #262623; cursor: pointer;
+}
+.rr-dialog button:focus-visible, .rr-launch:focus-visible { outline: 3px solid #d1242f; outline-offset: 3px }
+.rr-dialog button:disabled { cursor: default; opacity: .7 }
+.rr-dialog .rr-close { padding: .25rem; width: 2.3rem; height: 2.3rem; flex: none; font-size: 1.4rem }
+.rr-layout { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(360px, 1fr); gap: 1rem; padding: 1rem }
+.rr-drawing, .rr-tasks { min-width: 0; background: white; border: 1px solid var(--rr-line); border-radius: 4px; overflow: hidden }
+.rr-drawing { display: flex; flex-direction: column }
+.rr-band { padding: .65rem 1rem; border-bottom: 1px solid var(--rr-line); font-size: .91rem }
+.rr-canvas, .rr-demo-sheet {
+  background: radial-gradient(#c8c8c3 .8px, transparent .8px) #ededea;
+  background-size: 12px 12px;
+}
+.rr-canvas { overflow: hidden; display: grid; align-items: center; flex: 1; padding: 1.4rem .8rem }
+.rr-sheet { position: relative; isolation: isolate; width: 100%; background: white; box-shadow: 0 2px 8px #0002; overflow: hidden }
+.rr-image { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.rr-scan { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--rr-red); box-shadow: -4px 0 10px #d1242f70 }
+.rr-box { position: absolute; border: 1.5px solid var(--rr-red); background: #d1242f0b; color: var(--rr-red) }
+.rr-marker {
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -100%);
+  font-weight: 700; font-size: .72rem; line-height: 1.4; padding: 0 .28rem;
+  color: white; background: var(--rr-red); border-radius: 2px;
+}
+.rr-box.rr-amber { border-color: #976005; background: #ffbf4340 }
+.rr-amber .rr-marker { background: #835003 }
+.rr-caption { display: flex; gap: .75rem; align-items: center; min-height: 3.3rem; padding: .6rem 1rem; border-top: 1px solid var(--rr-line) }
+.rr-caption strong { font-size: .91rem }
+.rr-sheet-state { color: #555451; white-space: nowrap; border-right: 1px solid var(--rr-line); padding-right: .75rem }
+.rr-tasks ol { margin: 0; padding: .55rem; list-style: none; height: clamp(430px, 56vh, 580px); overflow: auto; scrollbar-gutter: stable }
+.rr-chip {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start;
+  gap: .15rem .55rem; margin: 0 0 .35rem; padding: .43rem .55rem;
+  border: 1px solid var(--rr-line); border-left: 3px solid #8c8982; border-radius: 3px;
+}
+.rr-delta { color: var(--rr-red); font-size: .77rem; font-weight: 700 }
+.rr-title { font-size: .88rem; line-height: 1.32; letter-spacing: -.012em }
+.rr-status, .rr-detail, .rr-approval { grid-column: 2 }
+.rr-status { font-size: .74rem; color: #555451 }
+.rr-detail { font-size: .72rem; line-height: 1.32; white-space: pre; overflow: hidden }
+.rr-chip[data-state="writing"] .rr-detail { height: 2.65em; color: #484642; background: #f2f2ee; padding-inline: .25rem; }
+.rr-chip[data-state="checked"] { background: #f3f9f4; border-left-color: #287045 }
+.rr-chip[data-state="checked"] .rr-detail { color: #196041; font-weight: 650 }
+.rr-chip[data-state="engineer"] { background: #fff5dd; border-left-color: #9b6807 }
+.rr-chip[data-state="engineer"] .rr-status { color: #764700; font-weight: 700 }
+.rr-chip[data-state="engineer"] .rr-detail { white-space: normal; font: .82rem/1.42 system-ui, sans-serif }
+.rr-dialog .rr-approval { justify-self: start; padding: .38rem .55rem; margin-top: .25rem; border-color: #a97d32; color: #674100 }
+.rr-foot { padding: .8rem 1.5rem 1rem; border-top: 1px solid var(--rr-line) }
+.rr-track { height: 4px; background: #e1e1dc; overflow: hidden; border-radius: 3px }
+.rr-track i { display: block; height: 100%; background: var(--rr-red); transform-origin: left }
+.rr-controls { margin-top: .7rem }
+.rr-dialog .rr-toggle, .rr-launch { background: #282826; color: white; border-color: #282826 }
+.rr-demo { background: #f5f5f3; margin: 0 }
+.rr-demo main { margin: 6vh auto; width: min(94%, 1260px) }
+.rr-demo h1 { margin: 0; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.06em }
+.rr-demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin: .5rem 0 1.3rem }
+.rr-demo-sheet { margin: 0; border: 1px solid var(--rr-line); padding: 3% }
+.rr-demo-sheet img { display: block; width: 100%; box-shadow: 0 2px 8px #0002 }
+@media (min-width: 801px) and (min-height: 750px) {
+  .rr-tasks ol { height: min(65vh, 620px) }
+}
+@media (max-width: 800px) {
+  .rr-dialog { width: 97vw; max-height: 96dvh }
+  .rr-head { padding: .9rem 1rem }
+  .rr-layout { grid-template-columns: minmax(0,1fr); padding: .65rem; gap: .65rem }
+  .rr-canvas { padding: .8rem .35rem }
+  .rr-caption { min-height: 3rem }
+  .rr-tasks ol { height: clamp(175px, 33dvh, 380px) }
+  .rr-foot { position: sticky; bottom: 0; padding: .65rem 1rem }
+}
+
+.rr-sheet { transform-origin: 0 0; transition: transform .8s cubic-bezier(.2,.7,.2,1) }
+@media (prefers-reduced-motion: reduce) { .rr-sheet { transition: none } }

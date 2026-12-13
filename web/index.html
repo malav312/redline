@@ -14,7 +14,7 @@
   <section class="intro">
     <div><p class="eyebrow">Public utilities / Plan review</p><h1>Utility plan review<span>.</span></h1>
     <p>City plan-review redlines, fixed by agents, checked by code, signed by an engineer.</p></div>
-    <nav aria-label="Download review files"><a href="data/plan_v1.dxf" download>↓ Revised DXF</a><a href="data/response_letter.md" download>↓ Response letter</a></nav>
+    <nav aria-label="Download review files"><button type="button" id="play-review" class="play-review" disabled>▶ Play the review</button><a href="data/plan_v1.dxf" download>↓ Revised DXF</a><a href="data/response_letter.md" download>↓ Response letter</a></nav>
   </section>
   <div class="workspace">
     <section class="drawing panel" aria-labelledby="sheet-heading">
@@ -49,4 +49,16 @@
     <div class="decision"><p class="question"></p><button class="approve">Approve as engineer</button><small>Demo sign-off only. Saved in this browser. Nothing is sent.</small></div>
   </article>
 </template>
+<script type="module">
+  import { mountReplay } from "./replay.js";
+  const button = document.querySelector("#play-review");
+  try {
+    const response = await fetch("./data/review.json");
+    if (!response.ok) throw new Error();
+    mountReplay(button, await response.json());
+    button.disabled = false;
+  } catch {
+    button.textContent = "Replay unavailable";
+  }
+</script>
 </body></html>

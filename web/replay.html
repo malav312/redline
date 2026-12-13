@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f3">
+  <title>Play the review · Redline</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="replay.css">
+</head>
+<body class="rr-demo">
+  <main>
+    <p class="rr-kicker">Redline / Raleigh public utilities</p>
+    <div class="rr-demo-head"><h1>Utility plan review</h1><div id="launcher"></div></div>
+    <figure class="rr-demo-sheet"><img src="data/before.svg" alt="Original Raleigh utility plan, sheet C-4.0"></figure>
+  </main>
+  <script type="module">
+    import { mountReplay } from './replay.js';
+    const launcher = document.querySelector('#launcher');
+    try {
+      const response = await fetch('./data/review.json');
+      if (!response.ok) throw new Error('Review unavailable');
+      mountReplay(launcher, await response.json());
+    } catch {
+      launcher.textContent = 'Could not load the saved review.';
+    }
+  </script>
+</body>
+</html>

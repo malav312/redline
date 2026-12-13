@@ -77,3 +77,6 @@ footer { padding: 1rem 0; border-top: 1px solid var(--line) }
   .legend { gap: .5rem }
   .workflow ol { grid-template-columns: 1fr }
 }
+nav .play-review { padding: .55rem .9rem; background: #d1242f; color: white; border: 1px solid #d1242f; border-radius: 4px; font-weight: 650; font-size: .85rem }
+nav .play-review:hover { background: #b51f29 } nav .play-review:disabled { opacity: .5; cursor: default }
+nav a:first-of-type { background: white; color: inherit; border-color: #aaa9a4 }
