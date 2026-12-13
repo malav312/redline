@@ -1,0 +1,1391 @@
+{
+  "units": "ft",
+  "depths": "schematic",
+  "elevations": {
+    "ground": 0,
+    "SS-MAIN": -8,
+    "SS-MH": [
+      -9,
+      0
+    ],
+    "W-MAIN": -4,
+    "W-SVC": -4,
+    "EX-STORM": [
+      -7,
+      -3
+    ],
+    "W-METER": 0
+  },
+  "versions": {
+    "before": {
+      "entities": {
+        "ROW-1": {
+          "id": "ROW-1",
+          "layer": "ROW",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1100.0,
+              0.0
+            ]
+          ]
+        },
+        "ROW-2": {
+          "id": "ROW-2",
+          "layer": "ROW",
+          "points": [
+            [
+              0.0,
+              60.0
+            ],
+            [
+              1100.0,
+              60.0
+            ]
+          ]
+        },
+        "LOT-1": {
+          "id": "LOT-1",
+          "layer": "LOTS",
+          "points": [
+            [
+              150.0,
+              60.0
+            ],
+            [
+              220.0,
+              60.0
+            ],
+            [
+              220.0,
+              170.0
+            ],
+            [
+              150.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-2": {
+          "id": "LOT-2",
+          "layer": "LOTS",
+          "points": [
+            [
+              220.0,
+              60.0
+            ],
+            [
+              290.0,
+              60.0
+            ],
+            [
+              290.0,
+              170.0
+            ],
+            [
+              220.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-3": {
+          "id": "LOT-3",
+          "layer": "LOTS",
+          "points": [
+            [
+              290.0,
+              60.0
+            ],
+            [
+              360.0,
+              60.0
+            ],
+            [
+              360.0,
+              170.0
+            ],
+            [
+              290.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-4": {
+          "id": "LOT-4",
+          "layer": "LOTS",
+          "points": [
+            [
+              360.0,
+              60.0
+            ],
+            [
+              430.0,
+              60.0
+            ],
+            [
+              430.0,
+              170.0
+            ],
+            [
+              360.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-5": {
+          "id": "LOT-5",
+          "layer": "LOTS",
+          "points": [
+            [
+              430.0,
+              60.0
+            ],
+            [
+              500.0,
+              60.0
+            ],
+            [
+              500.0,
+              170.0
+            ],
+            [
+              430.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-6": {
+          "id": "LOT-6",
+          "layer": "LOTS",
+          "points": [
+            [
+              500.0,
+              60.0
+            ],
+            [
+              570.0,
+              60.0
+            ],
+            [
+              570.0,
+              170.0
+            ],
+            [
+              500.0,
+              170.0
+            ]
+          ]
+        },
+        "EX-STORM-1": {
+          "id": "EX-STORM-1",
+          "layer": "EX-STORM",
+          "points": [
+            [
+              595.0,
+              34.0
+            ],
+            [
+              685.0,
+              34.0
+            ],
+            [
+              685.0,
+              58.0
+            ],
+            [
+              595.0,
+              58.0
+            ]
+          ]
+        },
+        "SS-1": {
+          "id": "SS-1",
+          "size_in": 8.0,
+          "from": "MH-1",
+          "to": "MH-2",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              60.0,
+              22.0
+            ],
+            [
+              330.0,
+              22.0
+            ]
+          ]
+        },
+        "SS-2": {
+          "id": "SS-2",
+          "size_in": 8.0,
+          "from": "MH-2",
+          "to": "MH-3",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              330.0,
+              22.0
+            ],
+            [
+              790.0,
+              22.0
+            ]
+          ]
+        },
+        "SS-3": {
+          "id": "SS-3",
+          "size_in": 8.0,
+          "from": "MH-3",
+          "to": "MH-4",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              790.0,
+              22.0
+            ],
+            [
+              1040.0,
+              22.0
+            ]
+          ]
+        },
+        "SS-4": {
+          "id": "SS-4",
+          "size_in": 12.0,
+          "from": "MH-4",
+          "to": "MH-5",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              1040.0,
+              22.0
+            ],
+            [
+              1040.0,
+              -260.0
+            ]
+          ]
+        },
+        "MH-1": {
+          "id": "MH-1",
+          "layer": "SS-MH",
+          "points": [
+            [
+              60.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-2": {
+          "id": "MH-2",
+          "layer": "SS-MH",
+          "points": [
+            [
+              330.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-3": {
+          "id": "MH-3",
+          "layer": "SS-MH",
+          "points": [
+            [
+              790.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-4": {
+          "id": "MH-4",
+          "layer": "SS-MH",
+          "points": [
+            [
+              1040.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-5": {
+          "id": "MH-5",
+          "layer": "SS-MH",
+          "points": [
+            [
+              1040.0,
+              -260.0
+            ]
+          ]
+        },
+        "ESMT-1": {
+          "id": "ESMT-1",
+          "main": "SS-4",
+          "layer": "SS-ESMT",
+          "points": [
+            [
+              1030.0,
+              0.0
+            ],
+            [
+              1050.0,
+              0.0
+            ],
+            [
+              1050.0,
+              -275.0
+            ],
+            [
+              1030.0,
+              -275.0
+            ]
+          ]
+        },
+        "WM-1": {
+          "id": "WM-1",
+          "size_in": 8.0,
+          "layer": "W-MAIN",
+          "points": [
+            [
+              0.0,
+              42.0
+            ],
+            [
+              575.0,
+              42.0
+            ],
+            [
+              595.0,
+              28.0
+            ],
+            [
+              685.0,
+              28.0
+            ],
+            [
+              705.0,
+              42.0
+            ],
+            [
+              1100.0,
+              42.0
+            ]
+          ]
+        },
+        "SVC-1": {
+          "id": "SVC-1",
+          "lot": "1",
+          "layer": "W-SVC",
+          "points": [
+            [
+              185.0,
+              42.0
+            ],
+            [
+              185.0,
+              57.0
+            ]
+          ]
+        },
+        "M-1": {
+          "id": "M-1",
+          "lot": "1",
+          "layer": "W-METER",
+          "points": [
+            [
+              185.0,
+              57.0
+            ]
+          ]
+        },
+        "SVC-2": {
+          "id": "SVC-2",
+          "lot": "2",
+          "layer": "W-SVC",
+          "points": [
+            [
+              255.0,
+              42.0
+            ],
+            [
+              255.0,
+              57.0
+            ]
+          ]
+        },
+        "M-2": {
+          "id": "M-2",
+          "lot": "2",
+          "layer": "W-METER",
+          "points": [
+            [
+              255.0,
+              57.0
+            ]
+          ]
+        },
+        "SVC-3": {
+          "id": "SVC-3",
+          "lot": "3",
+          "layer": "W-SVC",
+          "points": [
+            [
+              325.0,
+              42.0
+            ],
+            [
+              325.0,
+              57.0
+            ]
+          ]
+        },
+        "M-3": {
+          "id": "M-3",
+          "lot": "3",
+          "layer": "W-METER",
+          "points": [
+            [
+              325.0,
+              57.0
+            ]
+          ]
+        },
+        "SVC-4": {
+          "id": "SVC-4",
+          "lot": "4",
+          "layer": "W-SVC",
+          "points": [
+            [
+              395.0,
+              42.0
+            ],
+            [
+              395.0,
+              75.0
+            ]
+          ]
+        },
+        "M-4": {
+          "id": "M-4",
+          "lot": "4",
+          "layer": "W-METER",
+          "points": [
+            [
+              395.0,
+              75.0
+            ]
+          ]
+        },
+        "SVC-5": {
+          "id": "SVC-5",
+          "lot": "5",
+          "layer": "W-SVC",
+          "points": [
+            [
+              465.0,
+              42.0
+            ],
+            [
+              465.0,
+              57.0
+            ]
+          ]
+        },
+        "M-5": {
+          "id": "M-5",
+          "lot": "5",
+          "layer": "W-METER",
+          "points": [
+            [
+              465.0,
+              57.0
+            ]
+          ]
+        },
+        "SVC-6": {
+          "id": "SVC-6",
+          "lot": "6",
+          "layer": "W-SVC",
+          "points": [
+            [
+              535.0,
+              42.0
+            ],
+            [
+              535.0,
+              57.0
+            ]
+          ]
+        },
+        "M-6": {
+          "id": "M-6",
+          "lot": "6",
+          "layer": "W-METER",
+          "points": [
+            [
+              535.0,
+              57.0
+            ]
+          ]
+        },
+        "NOTES-1": {
+          "id": "NOTES-1",
+          "text": "STANDARD UTILITY NOTES\n1. All materials & construction methods shall be in accordance with City of Raleigh design standards,\ndetails & specifications (reference: CORPUD Handbook, 2019 edition)\n2. Utility separation requirements:\na. A distance of 100’ shall be maintained between sanitary sewer & any private or public water\nsupply source such as an impounded reservoir used as a source of drinking water. If adequate\nlateral separation cannot be achieved, ferrous sanitary sewer pipe shall be specified & installed\nto waterline specifications. However, the minimum separation shall not be less than 25’ from a\nprivate well or 50’ from a public well.\nb. When installing water &/or sewer mains, the horizontal separation between utilities shall be 10’.\nIf this separation cannot be maintained due to existing conditions, the variation allowed is the\nwater main in a separate trench with the elevation of the water main at least 18” above the top\nof the sewer & must be approved by the Public Utilities Director. All distances are measured\nfrom outside diameter to outside diameter.\nc. Where it is impossible to obtain proper separation, or anytime a sanitary sewer main passes\nover a watermain, DIP materials or steel encasement extended 10’ on each side of crossing\nmust be specified & installed to waterline specification.\nd. 3.0’ minimum horizontal separation is required between all sanitary sewer & storm sewer\nfacilities, unless DIP material is specified for sanitary sewer.\ne. Maintain 18” min. vertical separation at all watermain & RCP storm drain crossings; maintain\n18” min. vertical separation at all sanitary sewer & RCP stormdrain crossings. Where adequate\nseparations cannot be achieved, specify DIP materials & a concrete cradle having 6” min.\nclearance (per CORPUD details W-41 & S-49).\nf. All other underground utilities shall cross water & sewer facilities with 18” min. vertical\nseparation required.\n3. Any necessary field revisions are subject to review & approval of an amended plan&/or profile by the City\nof Raleigh Public Utilities Department prior to construction.\n4. Developer shall provide 30 days advance written notice to owner for any work required within an existing\nCity of Raleigh Utility Easement traversing private property.\n5. Contractor shall maintain continuous water & sewer service to existing residences & businesses\nthroughout construction of project. Any necessary service interruptions shall be preceded by a 24-hour\nadvance notice to the City of Raleigh Public Utilities Department.\n6. SEWER BYPASS PUMPING – A bypass plan sealed by an NC Professional Engineer stall be provided\nto Raleigh Water Prior to pumping operations for approval. The operations and equipment shall comply\nwith the Public Utilities Handbook.\n7. 3.0’ minimum cover is required on all water mains & sewer force mains. 4.0’ minimum cover is required\non all reuse mains.\n8. It is the developer’s responsibility to abandon or remove existing water & sewer services not being used\nin redevelopment of a site unless otherwise directed by the City of Raleigh Public Utilities Department.\nThis included abandoning tap at main & removal of service from ROW or easement per CORPUD\nHandbook procedure.\n9. Install water services with meters located at ROW or within a 2’x2’ Waterline Easement immediately\nadjacent. NOTE: it is the applicant’s responsibility to properly size the water service for each connection\nto provide adequate flow & pressure.\n10. Inspections of 4” and larger water mains of the private distribution system will be inspected as part of the\ninfrastructure permit.\n11. Private sewer mains as part of a collection system are permitted and inspected under the private\ninfrastructure permit for sewer.\n12. Any water or sewer services on private property that will be installed under Construction Drawings may\nrequire a Plumbing Utility Permit in the City of Raleigh. Consult with the Engineering Inspection\nCoordinator during the pre-construction meeting on the necessary permits.\n13. Install sewer services with cleanouts located at ROW or easement line & spaced per the current NC\nPlumbing Code.\n14. Pressure reducing valved are required on all water services exceeding 80 psi; backwater valves are\nrequired on all sanitary sewer services having building drains lower than 1.0’ above the next upstream\nmanhole.\n15. All environmental permits applicable to the project must be obtained from NCDWQ, USACE &/or FEMA\nfor any riparian buffer, wetland &/or floodplain impacts (respectively) prior to construction.\n16. NCDOT / Railroad Encroachment Agreements are required for any utility work (including main\nextensions & service taps) within state or railroad ROW prior to construction.\n17. Grease Interceptor / Oil Water Separator sizing calculations & installation specifications shall be\napproved by the RW FOG Program Coordinator prior to issuance of a UC and/or Building Permit.\nContact (919) 996-4516 of fog@raleighnc.gov for more information.\n18. Cross-connection control protection devices are required based on the degree of health hazard involved\nas listed in Appendix B of the Rules Governing Public Water Systems in North Carolina.\n19. The devices shall meet the American Society of Sanitary Engineering (ASSE) standards and be on the\nUniversity of Southern California approval list.\n20. The device and installation shall meet the guidelines of Appendix A – Guidelines and Requirements of\nthe Cross Connection Program in Raleigh’s Service Area.\n21. The devices shall be installed & tested (both, initial & periodic testing thereafter) in accordance with the\nmanufacturer’s recommendations or the local cross connection control program, whichever is more\nstringent. Contact cross.connection@raleighnc.gov for more information.\n22. NOTICE for projects that involve an oversized main or urban main replacement. Any City reimbursement\ngreater than $250,000.00 must undergo the public bidding process.\n23. Private sub-metering – No resale of water shall occur without the approval of the North Carolina Utility\nCommission. Sub-metering shall be in accordance with Section 1400 of the “SAFE DRINKING WATER\nACT”.\nJAN2025\n",
+          "width": 430.0,
+          "char_height": 3.0,
+          "layer": "NOTES",
+          "points": [
+            [
+              1160.0,
+              250.0
+            ]
+          ]
+        }
+      },
+      "row_band": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1100.0,
+          0.0
+        ],
+        [
+          1100.0,
+          60.0
+        ],
+        [
+          0.0,
+          60.0
+        ]
+      ]
+    },
+    "after": {
+      "entities": {
+        "ROW-1": {
+          "id": "ROW-1",
+          "layer": "ROW",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1100.0,
+              0.0
+            ]
+          ]
+        },
+        "ROW-2": {
+          "id": "ROW-2",
+          "layer": "ROW",
+          "points": [
+            [
+              0.0,
+              60.0
+            ],
+            [
+              1100.0,
+              60.0
+            ]
+          ]
+        },
+        "LOT-1": {
+          "id": "LOT-1",
+          "layer": "LOTS",
+          "points": [
+            [
+              150.0,
+              60.0
+            ],
+            [
+              220.0,
+              60.0
+            ],
+            [
+              220.0,
+              170.0
+            ],
+            [
+              150.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-2": {
+          "id": "LOT-2",
+          "layer": "LOTS",
+          "points": [
+            [
+              220.0,
+              60.0
+            ],
+            [
+              290.0,
+              60.0
+            ],
+            [
+              290.0,
+              170.0
+            ],
+            [
+              220.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-3": {
+          "id": "LOT-3",
+          "layer": "LOTS",
+          "points": [
+            [
+              290.0,
+              60.0
+            ],
+            [
+              360.0,
+              60.0
+            ],
+            [
+              360.0,
+              170.0
+            ],
+            [
+              290.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-4": {
+          "id": "LOT-4",
+          "layer": "LOTS",
+          "points": [
+            [
+              360.0,
+              60.0
+            ],
+            [
+              430.0,
+              60.0
+            ],
+            [
+              430.0,
+              170.0
+            ],
+            [
+              360.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-5": {
+          "id": "LOT-5",
+          "layer": "LOTS",
+          "points": [
+            [
+              430.0,
+              60.0
+            ],
+            [
+              500.0,
+              60.0
+            ],
+            [
+              500.0,
+              170.0
+            ],
+            [
+              430.0,
+              170.0
+            ]
+          ]
+        },
+        "LOT-6": {
+          "id": "LOT-6",
+          "layer": "LOTS",
+          "points": [
+            [
+              500.0,
+              60.0
+            ],
+            [
+              570.0,
+              60.0
+            ],
+            [
+              570.0,
+              170.0
+            ],
+            [
+              500.0,
+              170.0
+            ]
+          ]
+        },
+        "EX-STORM-1": {
+          "id": "EX-STORM-1",
+          "layer": "EX-STORM",
+          "points": [
+            [
+              595.0,
+              34.0
+            ],
+            [
+              685.0,
+              34.0
+            ],
+            [
+              685.0,
+              58.0
+            ],
+            [
+              595.0,
+              58.0
+            ]
+          ]
+        },
+        "SS-1": {
+          "id": "SS-1",
+          "size_in": 8.0,
+          "from": "MH-1",
+          "to": "MH-2",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              60.0,
+              22.0
+            ],
+            [
+              330.0,
+              22.0
+            ]
+          ]
+        },
+        "SS-3": {
+          "id": "SS-3",
+          "size_in": 8.0,
+          "from": "MH-3",
+          "to": "MH-4",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              790.0,
+              22.0
+            ],
+            [
+              1040.0,
+              22.0
+            ]
+          ]
+        },
+        "SS-4": {
+          "id": "SS-4",
+          "size_in": 12.0,
+          "from": "MH-4",
+          "to": "MH-5",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              1040.0,
+              22.0
+            ],
+            [
+              1040.0,
+              -260.0
+            ]
+          ]
+        },
+        "MH-1": {
+          "id": "MH-1",
+          "layer": "SS-MH",
+          "points": [
+            [
+              60.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-2": {
+          "id": "MH-2",
+          "layer": "SS-MH",
+          "points": [
+            [
+              330.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-3": {
+          "id": "MH-3",
+          "layer": "SS-MH",
+          "points": [
+            [
+              790.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-4": {
+          "id": "MH-4",
+          "layer": "SS-MH",
+          "points": [
+            [
+              1040.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-5": {
+          "id": "MH-5",
+          "layer": "SS-MH",
+          "points": [
+            [
+              1040.0,
+              -260.0
+            ]
+          ]
+        },
+        "ESMT-1": {
+          "id": "ESMT-1",
+          "main": "SS-4",
+          "layer": "SS-ESMT",
+          "points": [
+            [
+              1025.0,
+              0.0
+            ],
+            [
+              1055.0,
+              0.0
+            ],
+            [
+              1055.0,
+              -275.0
+            ],
+            [
+              1025.0,
+              -275.0
+            ]
+          ]
+        },
+        "WM-1": {
+          "id": "WM-1",
+          "size_in": 8.0,
+          "layer": "W-MAIN",
+          "points": [
+            [
+              0.0,
+              42.0
+            ],
+            [
+              575.0,
+              42.0
+            ],
+            [
+              595.0,
+              28.0
+            ],
+            [
+              685.0,
+              28.0
+            ],
+            [
+              705.0,
+              42.0
+            ],
+            [
+              1100.0,
+              42.0
+            ]
+          ]
+        },
+        "SVC-1": {
+          "id": "SVC-1",
+          "lot": "1",
+          "layer": "W-SVC",
+          "points": [
+            [
+              185.0,
+              42.0
+            ],
+            [
+              185.0,
+              57.0
+            ]
+          ]
+        },
+        "M-1": {
+          "id": "M-1",
+          "lot": "1",
+          "layer": "W-METER",
+          "points": [
+            [
+              185.0,
+              57.0
+            ]
+          ]
+        },
+        "SVC-2": {
+          "id": "SVC-2",
+          "lot": "2",
+          "layer": "W-SVC",
+          "points": [
+            [
+              255.0,
+              42.0
+            ],
+            [
+              255.0,
+              57.0
+            ]
+          ]
+        },
+        "M-2": {
+          "id": "M-2",
+          "lot": "2",
+          "layer": "W-METER",
+          "points": [
+            [
+              255.0,
+              57.0
+            ]
+          ]
+        },
+        "SVC-3": {
+          "id": "SVC-3",
+          "lot": "3",
+          "layer": "W-SVC",
+          "points": [
+            [
+              325.0,
+              42.0
+            ],
+            [
+              325.0,
+              57.0
+            ]
+          ]
+        },
+        "M-3": {
+          "id": "M-3",
+          "lot": "3",
+          "layer": "W-METER",
+          "points": [
+            [
+              325.0,
+              57.0
+            ]
+          ]
+        },
+        "SVC-4": {
+          "id": "SVC-4",
+          "lot": "4",
+          "layer": "W-SVC",
+          "points": [
+            [
+              395.0,
+              42.0
+            ],
+            [
+              395.0,
+              75.0
+            ]
+          ]
+        },
+        "M-4": {
+          "id": "M-4",
+          "lot": "4",
+          "layer": "W-METER",
+          "points": [
+            [
+              395.0,
+              59.0
+            ]
+          ]
+        },
+        "SVC-5": {
+          "id": "SVC-5",
+          "lot": "5",
+          "layer": "W-SVC",
+          "points": [
+            [
+              465.0,
+              42.0
+            ],
+            [
+              465.0,
+              57.0
+            ]
+          ]
+        },
+        "M-5": {
+          "id": "M-5",
+          "lot": "5",
+          "layer": "W-METER",
+          "points": [
+            [
+              465.0,
+              57.0
+            ]
+          ]
+        },
+        "SVC-6": {
+          "id": "SVC-6",
+          "lot": "6",
+          "layer": "W-SVC",
+          "points": [
+            [
+              535.0,
+              42.0
+            ],
+            [
+              535.0,
+              57.0
+            ]
+          ]
+        },
+        "M-6": {
+          "id": "M-6",
+          "lot": "6",
+          "layer": "W-METER",
+          "points": [
+            [
+              535.0,
+              57.0
+            ]
+          ]
+        },
+        "NOTES-1": {
+          "id": "NOTES-1",
+          "text": "STANDARD UTILITY NOTES\n1. All materials & construction methods shall be in accordance with City of Raleigh design standards,\ndetails & specifications (reference: CORPUD Handbook, current edition)\n2. Utility separation requirements:\na. A distance of 100’ shall be maintained between sanitary sewer & any private or public water\nsupply source such as an impounded reservoir used as a source of drinking water. If adequate\nlateral separation cannot be achieved, ferrous sanitary sewer pipe shall be specified & installed\nto waterline specifications. However, the minimum separation shall not be less than 25’ from a\nprivate well or 50’ from a public well.\nb. When installing water &/or sewer mains, the horizontal separation between utilities shall be 10’.\nIf this separation cannot be maintained due to existing conditions, the variation allowed is the\nwater main in a separate trench with the elevation of the water main at least 18” above the top\nof the sewer & must be approved by the Public Utilities Director. All distances are measured\nfrom outside diameter to outside diameter.\nc. Where it is impossible to obtain proper separation, or anytime a sanitary sewer main passes\nover a watermain, DIP materials or steel encasement extended 10’ on each side of crossing\nmust be specified & installed to waterline specification.\nd. 5.0’ minimum horizontal separation is required between all sanitary sewer & storm sewer\nfacilities, unless DIP material is specified for sanitary sewer.\ne. Maintain 18” min. vertical separation at all watermain & RCP storm drain crossings; maintain\n18” min. vertical separation at all sanitary sewer & RCP stormdrain crossings. Where adequate\nseparations cannot be achieved, specify DIP materials & a concrete cradle having 6” min.\nclearance (per CORPUD details W-41 & S-49).\nf. All other underground utilities shall cross water & sewer facilities with 18” min. vertical\nseparation required.\n3. Any necessary field revisions are subject to review & approval of an amended plan&/or profile by the City\nof Raleigh Public Utilities Department prior to construction.\n4. Developer shall provide 30 days advance written notice to owner for any work required within an existing\nCity of Raleigh Utility Easement traversing private property.\n5. Contractor shall maintain continuous water & sewer service to existing residences & businesses\nthroughout construction of project. Any necessary service interruptions shall be preceded by a 24-hour\nadvance notice to the City of Raleigh Public Utilities Department.\n6. SEWER BYPASS PUMPING – A bypass plan sealed by an NC Professional Engineer stall be provided\nto Raleigh Water Prior to pumping operations for approval. The operations and equipment shall comply\nwith the Public Utilities Handbook.\n7. 3.0’ minimum cover is required on all water mains & sewer force mains. 4.0’ minimum cover is required\non all reuse mains.\n8. It is the developer’s responsibility to abandon or remove existing water & sewer services not being used\nin redevelopment of a site unless otherwise directed by the City of Raleigh Public Utilities Department.\nThis included abandoning tap at main & removal of service from ROW or easement per CORPUD\nHandbook procedure.\n9. Install water services with meters located at ROW or within a 2’x2’ Waterline Easement immediately\nadjacent. NOTE: it is the applicant’s responsibility to properly size the water service for each connection\nto provide adequate flow & pressure.\n10. Inspections of 4” and larger water mains of the private distribution system will be inspected as part of the\ninfrastructure permit.\n11. Private sewer mains as part of a collection system are permitted and inspected under the private\ninfrastructure permit for sewer.\n12. Any water or sewer services on private property that will be installed under Construction Drawings may\nrequire a Plumbing Utility Permit in the City of Raleigh. Consult with the Engineering Inspection\nCoordinator during the pre-construction meeting on the necessary permits.\n13. Install sewer services with cleanouts located at ROW or easement line & spaced per the current NC\nPlumbing Code.\n14. Pressure reducing valved are required on all water services exceeding 80 psi; backwater valves are\nrequired on all sanitary sewer services having building drains lower than 1.0’ above the next upstream\nmanhole.\n15. All environmental permits applicable to the project must be obtained from NCDWQ, USACE &/or FEMA\nfor any riparian buffer, wetland &/or floodplain impacts (respectively) prior to construction.\n16. NCDOT / Railroad Encroachment Agreements are required for any utility work (including main\nextensions & service taps) within state or railroad ROW prior to construction.\n17. Grease Interceptor / Oil Water Separator sizing calculations & installation specifications shall be\napproved by the RW FOG Program Coordinator prior to issuance of a UC and/or Building Permit.\nContact (919) 996-4516 of fog@raleighnc.gov for more information.\n18. Cross-connection control protection devices are required based on the degree of health hazard involved\nas listed in Appendix B of the Rules Governing Public Water Systems in North Carolina.\n19. The devices shall meet the American Society of Sanitary Engineering (ASSE) standards and be on the\nUniversity of Southern California approval list.\n20. The device and installation shall meet the guidelines of Appendix A – Guidelines and Requirements of\nthe Cross Connection Program in Raleigh’s Service Area.\n21. The devices shall be installed & tested (both, initial & periodic testing thereafter) in accordance with the\nmanufacturer’s recommendations or the local cross connection control program, whichever is more\nstringent. Contact cross.connection@raleighnc.gov for more information.\n22. NOTICE for projects that involve an oversized main or urban main replacement. Any City reimbursement\ngreater than $250,000.00 must undergo the public bidding process.\n23. Private sub-metering – No resale of water shall occur without the approval of the North Carolina Utility\nCommission. Sub-metering shall be in accordance with Section 1400 of the “SAFE DRINKING WATER\nACT”.\nJAN2025",
+          "width": 430.0,
+          "char_height": 3.0,
+          "layer": "NOTES",
+          "points": [
+            [
+              1160.0,
+              250.0
+            ]
+          ]
+        },
+        "SS-2a": {
+          "id": "SS-2a",
+          "size_in": 8.0,
+          "from": "MH-2",
+          "to": "MH-2A",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              330.0,
+              22.0
+            ],
+            [
+              560.0,
+              22.0
+            ]
+          ]
+        },
+        "SS-2b": {
+          "id": "SS-2b",
+          "size_in": 8.0,
+          "from": "MH-2A",
+          "to": "MH-3",
+          "layer": "SS-MAIN",
+          "points": [
+            [
+              560.0,
+              22.0
+            ],
+            [
+              790.0,
+              22.0
+            ]
+          ]
+        },
+        "MH-2A": {
+          "id": "MH-2A",
+          "layer": "SS-MH",
+          "points": [
+            [
+              560.0,
+              22.0
+            ]
+          ]
+        },
+        "LBL-SS-2a": {
+          "id": "LBL-SS-2a",
+          "text": "230 LF 8\" PVC SS",
+          "layer": "ANNO",
+          "points": [
+            [
+              445.0,
+              16.0
+            ]
+          ]
+        },
+        "LBL-SS-2b": {
+          "id": "LBL-SS-2b",
+          "text": "230 LF 8\" PVC SS",
+          "layer": "ANNO",
+          "points": [
+            [
+              675.0,
+              16.0
+            ]
+          ]
+        },
+        "ESMT-1-LBL": {
+          "id": "ESMT-1-LBL",
+          "text": "30' SAN SWR ESMT",
+          "layer": "ANNO",
+          "points": [
+            [
+              1047.5,
+              -119.0
+            ]
+          ]
+        },
+        "STAMP-SEWER": {
+          "id": "STAMP-SEWER",
+          "text": "Public\nSewer Collection / Extension System\nRaleigh Water consents to the connection and extension of the City's public\nsewer system as shown on this plan. The material and construction methods\nused for this project shall conform to the standards and specifications of the\nRaleigh Water Handbook.\nRaleigh Water Permit #\n_________________________________________\nJAN2025",
+          "width": 70.0,
+          "char_height": 1.5,
+          "layer": "STAMPS",
+          "points": [
+            [
+              5.0,
+              -10.0
+            ]
+          ]
+        }
+      },
+      "row_band": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1100.0,
+          0.0
+        ],
+        [
+          1100.0,
+          60.0
+        ],
+        [
+          0.0,
+          60.0
+        ]
+      ]
+    }
+  },
+  "items": [
+    {
+      "delta": 1,
+      "rule": "MH_SPACING",
+      "status": "fixed",
+      "title": "Maximum manhole spacing",
+      "changed_ids": [
+        "SS-2a",
+        "SS-2b",
+        "MH-2A",
+        "LBL-SS-2a",
+        "LBL-SS-2b"
+      ],
+      "before": {
+        "entity_ids": [
+          "MH-2",
+          "MH-3",
+          "SS-2"
+        ],
+        "measured": 460.0,
+        "limit": 400,
+        "units": "ft",
+        "message": "MH-2 to MH-3 is 460.0 ft along the 8 in main; max 400 ft."
+      },
+      "after": {
+        "entity_ids": [
+          "MH-2",
+          "MH-2A",
+          "SS-2a"
+        ],
+        "measured": 230,
+        "limit": 400,
+        "units": "ft",
+        "message": "MH-2 to MH-2A is 230.0 ft along the 8 in main; max 400 ft."
+      }
+    },
+    {
+      "delta": 2,
+      "rule": "ESMT_WIDTH",
+      "status": "fixed",
+      "title": "Sanitary sewer easement width",
+      "changed_ids": [
+        "ESMT-1",
+        "ESMT-1-LBL"
+      ],
+      "before": {
+        "entity_ids": [
+          "ESMT-1",
+          "SS-4"
+        ],
+        "measured": 20.0,
+        "limit": 30,
+        "units": "ft",
+        "message": "ESMT-1 is 20.0 ft wide across SS-4; min 30 ft."
+      },
+      "after": {
+        "entity_ids": [
+          "ESMT-1",
+          "SS-4"
+        ],
+        "measured": 30,
+        "limit": 30,
+        "units": "ft",
+        "message": "ESMT-1 is 30.0 ft wide across SS-4; min 30 ft."
+      }
+    },
+    {
+      "delta": 3,
+      "rule": "METER_AT_ROW",
+      "status": "fixed",
+      "title": "Water meter at the right-of-way",
+      "changed_ids": [
+        "M-4"
+      ],
+      "before": {
+        "entity_ids": [
+          "M-4"
+        ],
+        "measured": 15.0,
+        "limit": 2,
+        "units": "ft",
+        "message": "M-4 is 15 ft outside the ROW band; tolerance 2 ft."
+      },
+      "after": {
+        "entity_ids": [
+          "M-4"
+        ],
+        "measured": 0,
+        "limit": 2,
+        "units": "ft",
+        "message": "M-4 is 0 ft outside the ROW band; tolerance 2 ft."
+      }
+    },
+    {
+      "delta": 4,
+      "rule": "PERMIT_BLOCK",
+      "status": "fixed",
+      "title": "Public sewer permit block on the utility sheet",
+      "changed_ids": [
+        "STAMP-SEWER"
+      ],
+      "before": {
+        "entity_ids": [
+          "STAMP-SEWER"
+        ],
+        "measured": 0,
+        "limit": 1,
+        "units": "match",
+        "message": "STAMPS does not match reference/public_sewer_stamp.txt."
+      },
+      "after": {
+        "entity_ids": [
+          "STAMP-SEWER"
+        ],
+        "measured": 1,
+        "limit": 1,
+        "units": "match",
+        "message": "STAMPS matches reference/public_sewer_stamp.txt."
+      }
+    },
+    {
+      "delta": 5,
+      "rule": "NOTES_CURRENT",
+      "status": "fixed",
+      "title": "Standard utility notes match the current City text",
+      "changed_ids": [
+        "NOTES-1"
+      ],
+      "before": {
+        "entity_ids": [
+          "NOTES-1"
+        ],
+        "measured": 0,
+        "limit": 1,
+        "units": "match",
+        "message": "NOTES does not match reference/standard_utility_notes.txt."
+      },
+      "after": {
+        "entity_ids": [
+          "NOTES-1"
+        ],
+        "measured": 1,
+        "limit": 1,
+        "units": "match",
+        "message": "NOTES matches reference/standard_utility_notes.txt."
+      }
+    },
+    {
+      "delta": 6,
+      "rule": "WS_SEPARATION",
+      "status": "needs engineer",
+      "title": "Water and sewer horizontal separation",
+      "changed_ids": [],
+      "before": {
+        "entity_ids": [
+          "WM-1",
+          "SS-2"
+        ],
+        "measured": 6.0,
+        "limit": 10,
+        "units": "ft",
+        "message": "WM-1 is 6.0 ft from SS-2; min 10 ft.",
+        "dimension": {
+          "entity_ids": [
+            "WM-1",
+            "SS-2"
+          ],
+          "points": [
+            [
+              640.0,
+              28.0
+            ],
+            [
+              640.0,
+              22.0
+            ]
+          ]
+        }
+      },
+      "after": {
+        "entity_ids": [
+          "WM-1",
+          "SS-2"
+        ],
+        "measured": 6.0,
+        "limit": 10,
+        "units": "ft",
+        "message": "WM-1 is 6.0 ft from SS-2; min 10 ft.",
+        "dimension": {
+          "entity_ids": [
+            "WM-1",
+            "SS-2b"
+          ],
+          "points": [
+            [
+              640.0,
+              28.0
+            ],
+            [
+              640.0,
+              22.0
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

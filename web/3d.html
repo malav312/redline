@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Site cut-away · Redline</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./scene3d.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <header><div class="wrap mast"><strong class="brand"><i aria-hidden="true">∆</i> Redline</strong><span class="mono">RALEIGH, NC</span></div></header>
+  <main class="wrap s3-page">
+    <section class="intro">
+      <div><p class="eyebrow">Public utilities / Sheet C-4.0</p><h1>Site cut-away<span>.</span></h1></div>
+      <nav aria-label="Plan navigation"><a href="./index.html">Return to plan review</a></nav>
+    </section>
+    <div id="site"></div>
+  </main>
+  <script type="module">
+    import {mountScene3D} from './scene3d.js';
+    const dispose = await mountScene3D(document.querySelector('#site'), {version: 'after'});
+    window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); });
+  </script>
+</body>
+</html>
