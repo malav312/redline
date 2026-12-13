@@ -118,6 +118,7 @@ function render() {
   renderChrome();
   const view = $("#view");
   view.className = "view-" + tab;
+  $("#tryit").hidden = tab !== "conversation" || built;
   if (tab === "files") view.replaceChildren(renderFiles());
   else if (tab === "checks") view.replaceChildren(renderChecks());
   else view.replaceChildren(renderConversation());
