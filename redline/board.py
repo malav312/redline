@@ -2,8 +2,10 @@
 import itertools
 import json
 import logging
+import os
 import re
 import shlex
+import signal
 import subprocess
 
 _dry_ids = itertools.count(1)
@@ -14,8 +16,19 @@ def _board(*args, dry_run):
     if dry_run:
         print(shlex.join(command))
         return None
-    return subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE,
-                          stdin=subprocess.DEVNULL, timeout=120).stdout
+    # The vercel CLI hands off to a native child process; on a timeout, kill the whole
+    # group, or the child keeps the pipe open and the wait never ends.
+    proc = subprocess.Popen(command, text=True, stdout=subprocess.PIPE, stdin=subprocess.DEVNULL,
+                            start_new_session=True)
+    try:
+        out, _ = proc.communicate(timeout=45)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.communicate()
+        raise
+    if proc.returncode:
+        raise subprocess.CalledProcessError(proc.returncode, command, out)
+    return out
 
 
 def _task_id(output):
@@ -62,3 +75,13 @@ def complete(task_id, text, dry_run=False):
 def release(task_id, dry_run=False):
     _board("tasks", "release", task_id, dry_run=dry_run)
     return task_id
+
+
+def state(task_id):
+    """The task's Board state (ready, claimed, completed), or None if it can't be read."""
+    try:
+        out = _board("read", task_id, dry_run=False) or ""
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return None
+    match = re.search(r"board\.task=(\w+)", out)
+    return match[1] if match else None

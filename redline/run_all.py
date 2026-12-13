@@ -38,6 +38,8 @@ def safe(step, fn, *a, **kw):
         return fn(*a, **kw)
     except subprocess.CalledProcessError as e:
         log(f"  board {step} failed (exit {e.returncode}); continuing")
+    except subprocess.TimeoutExpired:
+        log(f"  board {step} did not return in time (it may still have worked); continuing")
 
 
 def run_droid(task, folder, model, reuse):
@@ -113,14 +115,19 @@ def main(argv=None):
     work.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(a.sheet, work)
 
-    log(f"claiming {len(tasks)} task(s)")
+    done = set() if a.dry_run else {t["task_id"] for t in tasks if board.state(t["task_id"]) == "completed"}
+    if done:
+        log(f"{len(done)} task(s) already completed on the Board: re-applying their saved fixes without posting")
+    log(f"claiming {len(tasks) - len(done)} task(s)")
     for t in tasks:
         (run_dir / t["task_id"]).mkdir(parents=True, exist_ok=True)
-        safe("claim", board.claim, t["task_id"], dry_run=a.dry_run)
+        if t["task_id"] not in done:
+            safe("claim", board.claim, t["task_id"], dry_run=a.dry_run)
 
     log(f"asking {len(tasks)} Droid(s) in parallel ({'reusing saved answers' if reuse else a.model})")
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = {t["task_id"]: pool.submit(run_droid, t, run_dir / t["task_id"], a.model, reuse) for t in tasks}
+        futures = {t["task_id"]: pool.submit(run_droid, t, run_dir / t["task_id"], a.model,
+                                             reuse or t["task_id"] in done) for t in tasks}
     answers = {}
     for t in tasks:
         try:
@@ -140,13 +147,17 @@ def main(argv=None):
             else run_fix(tid, work, folder, a.local)
         text = reply_text(t, droid, verdict)
         log(f"  {t['rule']}: {text}")
-        safe("reply", board.reply, tid, text, dry_run=a.dry_run)
+        post = tid not in done
+        if post:
+            safe("reply", board.reply, tid, text, dry_run=a.dry_run)
         if verdict["accepted"]:
             shutil.copyfile(folder / "fixed.dxf", work)  # the next fix builds on this one
-            safe("complete", board.complete, tid, "Fixed and verified", dry_run=a.dry_run)
+            if post:
+                safe("complete", board.complete, tid, "Fixed and verified", dry_run=a.dry_run)
             status, after = "fixed", after_of(t, verdict)
         else:
-            safe("release", board.release, tid, dry_run=a.dry_run)
+            if post:
+                safe("release", board.release, tid, dry_run=a.dry_run)
             status, after = "needs engineer", t["result"]
         changes.append(dict(rule=t["rule"], delta=len(changes) + 1, status=status,
                             changed_ids=verdict.get("changed_ids", []), before=t["result"], after=after,
