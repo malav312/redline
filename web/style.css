@@ -1,0 +1,38 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; font: 16px/1.55 "Inter", system-ui, sans-serif; color: #242b29; background: #f6f6f2 }
+body, figure, h1, h2, h3, h4, p, blockquote { margin: 0 }
+header { border-bottom: 1px solid #c6c9c2 }
+.bar, main { width: min(1120px, 92%); margin: auto }
+.bar, figcaption, .section-title, .card-title, .downloads { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap }
+.bar { padding: .8rem 0; font-size: .85rem }
+.bar strong { font-size: 1.3rem; letter-spacing: -.06em }
+main { padding: clamp(2rem, 5vw, 4rem) 0 }
+.eyebrow, h4, small { text-transform: uppercase; font-size: .72rem; font-weight: 650; letter-spacing: .09em }
+h1 { font: normal clamp(2.7rem, 6vw, 5rem)/1.13 Georgia, serif; letter-spacing: -.045em; margin: .4rem 0 1.6rem }
+figure, article { border: 1px solid #c6c9c2; background: white }
+.compare { --position: 50%; position: relative; overflow: hidden; background: white }
+.compare img { display: block; width: 100% }
+#after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--position)) }
+.divider { position: absolute; inset: 0 auto 0 var(--position); width: 2px; background: #28312e }
+.divider b { position: absolute; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: #28312e; color: white; padding: .3rem .65rem; white-space: nowrap }
+#slider { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize }
+.compare:focus-within { outline: 3px solid #384842; outline-offset: -3px }
+figcaption { padding: .55rem 1rem; border-top: 1px solid #ddd; font-size: .8rem }
+a { color: inherit; text-underline-offset: .2em }
+.section-title, footer { margin: 2.5rem 0 1rem }
+h2 { font: normal 2rem/1.2 Georgia, serif; letter-spacing: -.03em }
+#counts, .clause, .case { color: #545e58; font-size: .85rem }
+article { padding: clamp(1rem, 3vw, 2rem); margin-bottom: 1rem }
+h3 { font-size: 1.25rem }
+.status { border: 1px solid #aaa; padding: .12rem .55rem; border-radius: .25rem; font-size: .8rem }
+.status::first-letter { text-transform: uppercase }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1.4rem 0 }
+h4 { color: #535c56; margin-bottom: .35rem }
+blockquote { font: 1.2rem/1.5 Georgia, serif; overflow-wrap: anywhere }
+.case { display: inline-block; margin-top: .5rem }
+.measurement { font-weight: 650; margin-bottom: .8rem }
+.clause { border-top: 1px solid #ddd; padding-top: .75rem }
+.downloads { justify-content: flex-start; margin-top: 1rem }
+.downloads a { background: #26312c; color: white; padding: .65rem 1rem; text-decoration: none; border-radius: .2rem }
+small { margin-left: .4rem; color: #d3d9d4 }
+@media (max-width: 620px) { .details { grid-template-columns: 1fr; gap: 1rem } .card-title { align-items: flex-start } }

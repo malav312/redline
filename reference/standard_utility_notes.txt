@@ -1,0 +1,78 @@
+STANDARD UTILITY NOTES
+1. All materials & construction methods shall be in accordance with City of Raleigh design standards,
+details & specifications (reference: CORPUD Handbook, current edition)
+2. Utility separation requirements:
+a. A distance of 100’ shall be maintained between sanitary sewer & any private or public water
+supply source such as an impounded reservoir used as a source of drinking water. If adequate
+lateral separation cannot be achieved, ferrous sanitary sewer pipe shall be specified & installed
+to waterline specifications. However, the minimum separation shall not be less than 25’ from a
+private well or 50’ from a public well.
+b. When installing water &/or sewer mains, the horizontal separation between utilities shall be 10’.
+If this separation cannot be maintained due to existing conditions, the variation allowed is the
+water main in a separate trench with the elevation of the water main at least 18” above the top
+of the sewer & must be approved by the Public Utilities Director. All distances are measured
+from outside diameter to outside diameter.
+c. Where it is impossible to obtain proper separation, or anytime a sanitary sewer main passes
+over a watermain, DIP materials or steel encasement extended 10’ on each side of crossing
+must be specified & installed to waterline specification.
+d. 5.0’ minimum horizontal separation is required between all sanitary sewer & storm sewer
+facilities, unless DIP material is specified for sanitary sewer.
+e. Maintain 18” min. vertical separation at all watermain & RCP storm drain crossings; maintain
+18” min. vertical separation at all sanitary sewer & RCP stormdrain crossings. Where adequate
+separations cannot be achieved, specify DIP materials & a concrete cradle having 6” min.
+clearance (per CORPUD details W-41 & S-49).
+f. All other underground utilities shall cross water & sewer facilities with 18” min. vertical
+separation required.
+3. Any necessary field revisions are subject to review & approval of an amended plan&/or profile by the City
+of Raleigh Public Utilities Department prior to construction.
+4. Developer shall provide 30 days advance written notice to owner for any work required within an existing
+City of Raleigh Utility Easement traversing private property.
+5. Contractor shall maintain continuous water & sewer service to existing residences & businesses
+throughout construction of project. Any necessary service interruptions shall be preceded by a 24-hour
+advance notice to the City of Raleigh Public Utilities Department.
+6. SEWER BYPASS PUMPING – A bypass plan sealed by an NC Professional Engineer stall be provided
+to Raleigh Water Prior to pumping operations for approval. The operations and equipment shall comply
+with the Public Utilities Handbook.
+7. 3.0’ minimum cover is required on all water mains & sewer force mains. 4.0’ minimum cover is required
+on all reuse mains.
+8. It is the developer’s responsibility to abandon or remove existing water & sewer services not being used
+in redevelopment of a site unless otherwise directed by the City of Raleigh Public Utilities Department.
+This included abandoning tap at main & removal of service from ROW or easement per CORPUD
+Handbook procedure.
+9. Install water services with meters located at ROW or within a 2’x2’ Waterline Easement immediately
+adjacent. NOTE: it is the applicant’s responsibility to properly size the water service for each connection
+to provide adequate flow & pressure.
+10. Inspections of 4” and larger water mains of the private distribution system will be inspected as part of the
+infrastructure permit.
+11. Private sewer mains as part of a collection system are permitted and inspected under the private
+infrastructure permit for sewer.
+12. Any water or sewer services on private property that will be installed under Construction Drawings may
+require a Plumbing Utility Permit in the City of Raleigh. Consult with the Engineering Inspection
+Coordinator during the pre-construction meeting on the necessary permits.
+13. Install sewer services with cleanouts located at ROW or easement line & spaced per the current NC
+Plumbing Code.
+14. Pressure reducing valved are required on all water services exceeding 80 psi; backwater valves are
+required on all sanitary sewer services having building drains lower than 1.0’ above the next upstream
+manhole.
+15. All environmental permits applicable to the project must be obtained from NCDWQ, USACE &/or FEMA
+for any riparian buffer, wetland &/or floodplain impacts (respectively) prior to construction.
+16. NCDOT / Railroad Encroachment Agreements are required for any utility work (including main
+extensions & service taps) within state or railroad ROW prior to construction.
+17. Grease Interceptor / Oil Water Separator sizing calculations & installation specifications shall be
+approved by the RW FOG Program Coordinator prior to issuance of a UC and/or Building Permit.
+Contact (919) 996-4516 of fog@raleighnc.gov for more information.
+18. Cross-connection control protection devices are required based on the degree of health hazard involved
+as listed in Appendix B of the Rules Governing Public Water Systems in North Carolina.
+19. The devices shall meet the American Society of Sanitary Engineering (ASSE) standards and be on the
+University of Southern California approval list.
+20. The device and installation shall meet the guidelines of Appendix A – Guidelines and Requirements of
+the Cross Connection Program in Raleigh’s Service Area.
+21. The devices shall be installed & tested (both, initial & periodic testing thereafter) in accordance with the
+manufacturer’s recommendations or the local cross connection control program, whichever is more
+stringent. Contact cross.connection@raleighnc.gov for more information.
+22. NOTICE for projects that involve an oversized main or urban main replacement. Any City reimbursement
+greater than $250,000.00 must undergo the public bidding process.
+23. Private sub-metering – No resale of water shall occur without the approval of the North Carolina Utility
+Commission. Sub-metering shall be in accordance with Section 1400 of the “SAFE DRINKING WATER
+ACT”.
+JAN2025

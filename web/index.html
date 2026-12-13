@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utility plan review · Redline</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="bar"><strong>Redline</strong><span>Raleigh, NC</span></div></header>
+  <main>
+    <p class="eyebrow">Sheet C-4.0 · Synthetic townhome site</p>
+    <h1>Utility plan review</h1>
+    <figure>
+      <div class="compare" id="compare">
+        <img id="before" src="data/before.png" alt="Original utility plan">
+        <img id="after" src="data/after.png" alt="Revised utility plan with numbered revision clouds">
+        <span class="divider" aria-hidden="true"><b>‹ ›</b></span>
+        <input id="slider" type="range" min="0" max="100" value="50" aria-label="Width of the original plan visible on the left">
+      </div>
+      <figcaption><a id="before-link" href="data/before.png">Original plan ↗</a><a id="after-link" href="data/after.png">Revised plan ↗</a></figcaption>
+    </figure>
+    <section aria-labelledby="comments"><div class="section-title"><h2 id="comments">Review comments</h2><span id="counts" role="status"></span></div>
+      <div id="items"></div>
+    </section>
+    <footer><h2>Review files</h2><div class="downloads"><a href="data/response_letter.md" download>↓ Response letter <small>MD</small></a><a href="data/plan_v1.dxf" download>↓ Revised plan <small>DXF</small></a></div></footer>
+  </main>
+  <template id="card">
+    <article><div class="card-title"><h3></h3><span class="status"></span></div>
+      <div class="details"><div><h4>City comment</h4><blockquote></blockquote><a class="case"></a></div>
+      <div><h4>Measured change</h4><p class="measurement"></p><h4>Droid response</h4><p class="response"></p></div></div>
+      <p class="clause"></p>
+    </article>
+  </template>
+</body>
+</html>

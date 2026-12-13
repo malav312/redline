@@ -1,0 +1,30 @@
+{
+  "sheet": "plan_v0",
+  "counts": {
+    "total": 1,
+    "fixed": 1,
+    "needs_engineer": 0
+  },
+  "items": [
+    {
+      "rule": "ESMT_WIDTH",
+      "delta": 1,
+      "changed_ids": [
+        "ESMT-1"
+      ],
+      "clause": "§3.2 Sewer Design – Public ¶1.B, p. 71",
+      "summary": "Widened the easement by 5 ft on each side of SS-4 and updated its width label.",
+      "before": "20 ft",
+      "after": "30 ft",
+      "title": "Sanitary sewer easement width",
+      "comment": "The standard width of a City of Raleigh Sanitary Sewer easement is 30'. Increase the width of the easement shown.",
+      "status": "fixed",
+      "before_image": "data/before.png",
+      "after_image": "data/after.png",
+      "case": "SPR-0074-2022",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/106410d0-26cb-44f8-b1ff-ae3322c554da?tab=reviews"
+    }
+  ],
+  "before_image": "data/before.png",
+  "after_image": "data/after.png"
+}

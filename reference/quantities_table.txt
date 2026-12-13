@@ -1,0 +1,22 @@
+RALEIGH WATER INSPECTIONS QUANTITIES (SUBDIVISIONS AND SITE PLANS)
+Phase Number(s) PHASE 1 PHASE 2 PHASE 3
+Number of Lot (s)
+Number of Units
+Public Water (LF)
+Public Sewer (LF)
+Public Force Main (LF)
+Private Sewer* (LF)
+Water Service Stubs (Quantity)
+Sewer Service Stubs (Quantity)
+Average Daily Flow per phase**
+COMMERCIAL PROJECTS WITH SINGLE WATER AND SEWER SERVICE
+Fire Service (Size)
+Domestic Meter Size
+Irrigation Meter Size
+Average Daily Flow per phase**
+*Sewer mains and manholes as part of a collection system
+**Entire Project Flow.  Based on 75gpd per bedroom for residential (Apartments, single Family
+dwelling, townhouse, condos), or based on 15A NCAC 02T .0114 Wastewater Design Flow Rates
+for Commercial and Industrial.
+The meter size must match domestic service size (Exemption - 3/4" service tap with 5/8" meter)
+Table effective 6.1.2025

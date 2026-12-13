@@ -1,0 +1,30 @@
+{
+  "name": "redline",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "task": "tsx redline/run_task.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malav312/redline.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/malav312/redline/issues"
+  },
+  "homepage": "https://github.com/malav312/redline#readme",
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "@vercel/sandbox": "^3.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

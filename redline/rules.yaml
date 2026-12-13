@@ -1,0 +1,52 @@
+# Raleigh Water rules Redline checks on a DXF plan sheet.
+# Units: feet. Clause text lives in data/manual_clauses.csv (column cite).
+# Every check returns: rule, status (pass|fail), measured, limit, clause, entity_ids, message.
+
+manual: Raleigh Water Public Utility Design Manual (2025)
+
+rules:
+  - id: MH_SPACING
+    title: Maximum manhole spacing
+    clause: "§3.2 Sewer Design – Public ¶3.A, p. 76"
+    layers: [SS-MAIN, SS-MH]
+    # pipe diameter (inches) -> max spacing (feet), measured along the main between consecutive manholes
+    limits:
+      - {min_in: 8, max_in: 21, max_ft: 400}
+      - {min_in: 24, max_in: 30, max_ft: 450}
+      - {min_in: 36, max_in: 999, max_ft: 500}
+
+  - id: ESMT_WIDTH
+    title: Sanitary sewer easement width
+    clause: "§3.2 Sewer Design – Public ¶1.B, p. 71"
+    layers: [SS-MAIN, SS-ESMT]
+    # main size (inches) -> minimum permanent easement width (feet), centred on the main
+    limits:
+      - {min_in: 8, max_in: 16, min_ft: 30}
+      - {min_in: 18, max_in: 999, min_ft: 40}
+
+  - id: METER_AT_ROW
+    title: Water meter at the right-of-way
+    clause: "§1.5 General Policies And Regulations ¶2.E.9, p. 16"
+    layers: [W-METER, ROW]
+    # meter insertion point must be inside the ROW, or within this distance outside the ROW line
+    tolerance_ft: 2
+
+  - id: PERMIT_BLOCK
+    title: Public sewer permit block on the utility sheet
+    clause: "Appendix D – Plan Notes and Permit Blocks"
+    layers: [STAMPS]
+    reference: reference/public_sewer_stamp.txt
+
+  - id: NOTES_CURRENT
+    title: Standard utility notes match the current City text
+    clause: "Raleigh Water Standard Utility Notes (published 2025-03-13)"
+    layers: [NOTES]
+    reference: reference/standard_utility_notes.txt
+
+  - id: WS_SEPARATION
+    title: Water and sewer horizontal separation
+    clause: "Standard Utility Notes 2.b (10 ft horizontal separation)"
+    layers: [W-MAIN, SS-MAIN]
+    min_ft: 10
+    # Fixing this one needs a design decision (existing storm box in the way): the Droid should hand it to the engineer.
+    engineer_only: true
