@@ -1,0 +1,339 @@
+{
+  "items": [
+    {
+      "rule": "MH_SPACING",
+      "delta": 1,
+      "status": "fixed",
+      "changed_ids": [
+        "SS-2a",
+        "SS-2b",
+        "MH-2A",
+        "LBL-SS-2a",
+        "LBL-SS-2b"
+      ],
+      "before": {
+        "rule": "MH_SPACING",
+        "status": "fail",
+        "measured": 460.0,
+        "limit": 400,
+        "units": "ft",
+        "clause": "§3.2 Sewer Design – Public ¶3.A, p. 76",
+        "entity_ids": [
+          "MH-2",
+          "MH-3",
+          "SS-2"
+        ],
+        "message": "MH-2 to MH-3 is 460.0 ft along the 8 in main; max 400 ft."
+      },
+      "after": {
+        "rule": "MH_SPACING",
+        "status": "pass",
+        "measured": 230,
+        "limit": 400,
+        "units": "ft",
+        "clause": "§3.2 Sewer Design – Public ¶3.A, p. 76",
+        "entity_ids": [
+          "MH-2",
+          "MH-2A",
+          "SS-2a"
+        ],
+        "message": "MH-2 to MH-2A is 230.0 ft along the 8 in main; max 400 ft."
+      },
+      "units": "ft",
+      "clause": "§3.2 Sewer Design – Public ¶3.A, p. 76",
+      "summary": "Added manhole MH-2A at the midpoint of the 8 in main between MH-2 and MH-3. This replaces SS-2 with SS-2a and SS-2b, each 230 ft long (maximum 400 ft), per §3.2 Sewer Design – Public ¶3.A, p. 76.",
+      "task_id": "msg_c700062a-c268-47f3-9b7a-aa3b4b3d95c6_1",
+      "title": "Maximum manhole spacing",
+      "task_title": "MH-2 to MH-3 is 460.0 ft along the 8 in main; max 400 ft.",
+      "comment": "Maximum distance between manholes on 8\" mains shall be 400 feet (i.e. SSMH-123 to SSMH-138).",
+      "case": "SPR-0045-2025",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/1d09ea66-210c-43b5-9c64-00ad2b22aa9a?tab=reviews",
+      "script": "import math\nimport re\n\nfrom ezdxf.math import Vec3\n\nfrom redline.sheet import by_layer, find, get_tag, set_tag\n\nLEN_RE = re.compile(r'(\\d+(?:\\.\\d+)?)(\\s*LF)', re.I)\n\n\ndef _len(pts):\n    return sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))\n\n\ndef _clean(pts):\n    out = [pts[0]]\n    for p in pts[1:]:\n        if math.dist(p, out[-1]) > 1e-9:\n            out.append(p)\n    return out\n\n\ndef _split(pts, at):\n    walked = 0.0\n    for i in range(len(pts) - 1):\n        a, b = pts[i], pts[i + 1]\n        d = math.dist(a, b)\n        if d > 0 and walked + d >= at:\n            t = (at - walked) / d\n            m = (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))\n            return _clean(pts[:i + 1] + [m]), _clean([m] + pts[i + 1:]), m\n        walked += d\n    raise ValueError('split point beyond end of SS-2')\n\n\ndef _mid(pts):\n    return _split(pts, _len(pts) / 2)[2]\n\n\ndef _text(e):\n    return e.dxf.text if e.dxftype() == 'TEXT' else e.text\n\n\ndef _set_text(e, s):\n    if e.dxftype() == 'TEXT':\n        e.dxf.text = s\n    else:\n        e.text = s\n\n\ndef _move(e, delta):\n    for attr in ('insert', 'align_point'):\n        if e.dxf.hasattr(attr):\n            e.dxf.set(attr, Vec3(e.dxf.get(attr)) + delta)\n\n\ndef _fmt(x):\n    return f'{x:.0f}' if abs(x - round(x)) < 0.05 else f'{x:.1f}'\n\n\ndef _label_id(old_tag, old_ref, new_ref):\n    old_id = old_tag.get('id')\n    if old_id and old_ref in old_id:\n        return old_id.replace(old_ref, new_ref)\n    return f'LBL-{new_ref}'\n\n\ndef apply(doc):\n    msp = doc.modelspace()\n    old = find(doc, 'SS-2')\n    mh2 = find(doc, 'MH-2')\n    if old is None or mh2 is None:\n        raise ValueError('SS-2 or MH-2 not found')\n\n    pts = [(float(p[0]), float(p[1])) for p in old.get_points('xy')]\n    p2 = Vec3(mh2.dxf.insert)\n    if math.dist(pts[-1], (p2.x, p2.y)) < math.dist(pts[0], (p2.x, p2.y)):\n        pts.reverse()\n    total = _len(pts)\n    a, b, m = _split(pts, total / 2)\n    old_mid = m\n    pipe_tag = get_tag(old)\n    size = pipe_tag.get('size_in', '8')\n    changed = []\n\n    segs = []\n    for sid, spts, frm, to in (('SS-2a', a, 'MH-2', 'MH-2A'), ('SS-2b', b, 'MH-2A', 'MH-3')):\n        seg = old.copy()\n        seg.set_points(spts, format='xy')\n        msp.add_entity(seg)\n        kv = dict(pipe_tag)\n        kv.update({'id': sid, 'from': frm, 'to': to})\n        set_tag(seg, **kv)\n        segs.append((sid, spts))\n        changed.append(sid)\n\n    delta = Vec3(m[0], m[1], p2.z) - p2\n    mh = mh2.copy()\n    mh.dxf.insert = Vec3(m[0], m[1], p2.z)\n    for att in getattr(mh, 'attribs', []):\n        _move(att, delta)\n        if att.dxf.text.strip() == 'MH-2':\n            att.dxf.text = 'MH-2A'\n    msp.add_entity(mh)\n    set_tag(mh, id='MH-2A')\n    changed.append('MH-2A')\n\n    anno = [e for e in by_layer(doc, 'ANNO') if e.dxftype() in ('TEXT', 'MTEXT')]\n\n    def dist_to_mid(e):\n        p = e.dxf.insert\n        return math.dist((p[0], p[1]), old_mid)\n\n    len_labels = [e for e in anno if LEN_RE.search(_text(e))]\n    exact = [e for e in len_labels if abs(float(LEN_RE.search(_text(e)).group(1)) - total) < 1.0]\n    pool = exact or [e for e in len_labels if dist_to_mid(e) < 60.0]\n    old_label = min(pool, key=dist_to_mid) if pool else None\n\n    for sid, spts in segs:\n        seg_len = _len(spts)\n        sm = _mid(spts)\n        if old_label is not None:\n            lab = old_label.copy()\n            _set_text(lab, LEN_RE.sub(lambda mo: f'{_fmt(seg_len)}{mo.group(2)}', _text(old_label), count=1))\n            _move(lab, Vec3(sm[0] - old_mid[0], sm[1] - old_mid[1], 0))\n            msp.add_entity(lab)\n            lt = get_tag(old_label)\n            kv = {k: (sid if v == 'SS-2' else v) for k, v in lt.items()}\n            kv['id'] = _label_id(lt, 'SS-2', sid)\n        else:\n            lab = msp.add_text(\n                f'{_fmt(seg_len)} LF {size}\" PVC SS',\n                dxfattribs={'layer': 'ANNO', 'height': 4, 'insert': (sm[0], sm[1] + 5)},\n            )\n            kv = {'id': f'LBL-{sid}'}\n        set_tag(lab, **kv)\n        changed.append(kv['id'])\n\n    mh_labels = [e for e in anno if _text(e).strip() == 'MH-2']\n    if mh_labels:\n        src = min(mh_labels, key=lambda e: math.dist((e.dxf.insert[0], e.dxf.insert[1]), (p2.x, p2.y)))\n        lab = src.copy()\n        _set_text(lab, 'MH-2A')\n        _move(lab, delta)\n        msp.add_entity(lab)\n        lt = get_tag(src)\n        kv = dict(lt)\n        kv['id'] = _label_id(lt, 'MH-2', 'MH-2A')\n        set_tag(lab, **kv)\n        changed.append(kv['id'])\n\n    if old_label is not None:\n        msp.delete_entity(old_label)\n    msp.delete_entity(old)\n    return changed\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.22628377588021986,
+        0.4015081563558018,
+        0.5046789098140133,
+        0.44571264870248667
+      ]
+    },
+    {
+      "rule": "ESMT_WIDTH",
+      "delta": 2,
+      "status": "fixed",
+      "changed_ids": [
+        "ESMT-1",
+        "ESMT-1-LBL"
+      ],
+      "before": {
+        "rule": "ESMT_WIDTH",
+        "status": "fail",
+        "measured": 20.0,
+        "limit": 30,
+        "units": "ft",
+        "clause": "§3.2 Sewer Design – Public ¶1.B, p. 71",
+        "entity_ids": [
+          "ESMT-1",
+          "SS-4"
+        ],
+        "message": "ESMT-1 is 20.0 ft wide across SS-4; min 30 ft."
+      },
+      "after": {
+        "rule": "ESMT_WIDTH",
+        "status": "pass",
+        "measured": 30,
+        "limit": 30,
+        "units": "ft",
+        "clause": "§3.2 Sewer Design – Public ¶1.B, p. 71",
+        "entity_ids": [
+          "ESMT-1",
+          "SS-4"
+        ],
+        "message": "ESMT-1 is 30.0 ft wide across SS-4; min 30 ft."
+      },
+      "units": "ft",
+      "clause": "§3.2 Sewer Design – Public ¶1.B, p. 71",
+      "summary": "Widened sanitary sewer easement ESMT-1 symmetrically about SS-4 (12 in) from 20.0 ft to 30.0 ft (min 30 ft) and called out the 30 ft width on the plan, per §3.2 Sewer Design – Public ¶1.B, p. 71.",
+      "task_id": "msg_fc83cf63-37f3-4545-80a2-b031ee9b9ad8_1",
+      "title": "Sanitary sewer easement width",
+      "task_title": "Callout proposed easement width on C18",
+      "comment": "The standard width of a City of Raleigh Sanitary Sewer easement is 30'. Increase the width of the easement shown.",
+      "case": "SPR-0074-2022",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/106410d0-26cb-44f8-b1ff-ae3322c554da?tab=reviews",
+      "script": "import math\nfrom ezdxf.enums import TextEntityAlignment\nfrom redline.sheet import find, by_layer, get_tag, set_tag\n\nTARGET = 30.0\n\n\ndef apply(doc):\n    esmt = find(doc, 'ESMT-1')\n    main = find(doc, 'SS-4')\n    if esmt is None or main is None:\n        return []\n\n    mpts = [(p[0], p[1]) for p in main.get_points('xy')]\n    (x0, y0), (x1, y1) = mpts[0], mpts[-1]\n    length = math.hypot(x1 - x0, y1 - y0)\n    if length == 0:\n        return []\n    ux, uy = (x1 - x0) / length, (y1 - y0) / length\n    nx, ny = -uy, ux\n\n    pts = list(esmt.get_points('xyseb'))\n    offs = [(p[0] - x0) * nx + (p[1] - y0) * ny for p in pts]\n    lo, hi = min(offs), max(offs)\n    old = hi - lo\n    if old <= 0 or old >= TARGET:\n        return []\n\n    # Map the cross-main extent [lo, hi] onto [-15, +15] so the new easement\n    # is centred on SS-4; along-main positions are kept as drawn.\n    new_pts = []\n    for p, d in zip(pts, offs):\n        t = (p[0] - x0) * ux + (p[1] - y0) * uy\n        nd = -TARGET / 2 + (d - lo) * TARGET / old\n        new_pts.append((x0 + t * ux + nd * nx, y0 + t * uy + nd * ny, p[2], p[3], p[4]))\n    closed = esmt.closed\n    esmt.set_points(new_pts, format='xyseb')\n    esmt.closed = closed or True\n    changed = ['ESMT-1']\n\n    w_old = f'{round(old, 1):g}'\n    w_new = f'{TARGET:g}'\n    candidates = [w_old + \"'\", w_old + ' FT', w_old + 'FT', w_old + ' ft', w_old + '-FT', f'{round(old, 1):.1f}' + \"'\"]\n    label_found = False\n    heights = []\n    for e in by_layer(doc, 'ANNO'):\n        if e.dxftype() != 'TEXT':\n            continue\n        heights.append(e.dxf.height)\n        text = e.dxf.text\n        up = text.upper()\n        if 'ESMT' not in up and 'EASEMENT' not in up:\n            continue\n        for c in candidates:\n            if c in text:\n                e.dxf.text = text.replace(c, c.replace(w_old if c.startswith(w_old + \"'\") or not c.startswith(f'{round(old, 1):.1f}') else f'{round(old, 1):.1f}', w_new, 1), 1)\n                tag = get_tag(e)\n                if 'id' not in tag:\n                    tag['id'] = 'ESMT-1-LBL'\n                    set_tag(e, **tag)\n                changed.append(tag['id'])\n                label_found = True\n                break\n\n    if not label_found:\n        height = sorted(heights)[len(heights) // 2] if heights else 2.5\n        angle = math.degrees(math.atan2(uy, ux))\n        if angle > 90:\n            angle -= 180\n        elif angle < -90:\n            angle += 180\n        mx, my = (x0 + x1) / 2, (y0 + y1) / 2\n        px, py = mx + nx * TARGET / 4, my + ny * TARGET / 4\n        label = doc.modelspace().add_text(\n            f\"{w_new}' SAN SWR ESMT\",\n            height=height,\n            rotation=angle,\n            dxfattribs={'layer': 'ANNO'},\n        )\n        label.set_placement((px, py), align=TextEntityAlignment.MIDDLE_CENTER)\n        set_tag(label, id='ESMT-1-LBL')\n        changed.append('ESMT-1-LBL')\n\n    return changed\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.6327640659726284,
+        0.4415204678362573,
+        0.659667797403205,
+        0.8893505694059711
+      ]
+    },
+    {
+      "rule": "METER_AT_ROW",
+      "delta": 3,
+      "status": "fixed",
+      "changed_ids": [
+        "M-4"
+      ],
+      "before": {
+        "rule": "METER_AT_ROW",
+        "status": "fail",
+        "measured": 15.0,
+        "limit": 2,
+        "units": "ft",
+        "clause": "§1.5 General Policies And Regulations ¶2.E.9, p. 16",
+        "entity_ids": [
+          "M-4"
+        ],
+        "message": "M-4 is 15 ft outside the ROW band; tolerance 2 ft."
+      },
+      "after": {
+        "rule": "METER_AT_ROW",
+        "status": "pass",
+        "measured": 0,
+        "limit": 2,
+        "units": "ft",
+        "clause": "§1.5 General Policies And Regulations ¶2.E.9, p. 16",
+        "entity_ids": [
+          "M-4"
+        ],
+        "message": "M-4 is 0 ft outside the ROW band; tolerance 2 ft."
+      },
+      "units": "ft",
+      "clause": "§1.5 General Policies And Regulations ¶2.E.9, p. 16",
+      "summary": "Water meter M-4 moved straight south from 15 ft outside the ROW to 1 ft inside the ROW line (0 ft outside the ROW band, tolerance 2 ft), per §1.5 General Policies And Regulations ¶2.E.9, p. 16.",
+      "task_id": "msg_43799da0-ab47-483d-9ddf-d28ecf3566b9_1",
+      "title": "Water meter at the right-of-way",
+      "task_title": "Water meter needs to be located in the ROW and not at the ROW.",
+      "comment": "Water meters should be in the right of way and behind the sidewalk, The backflow preventer should be on the property, no more than 10' from the meter.",
+      "case": "SPR-0005-2022",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/e112063b-27e2-4857-b3a5-a580284e647e?tab=reviews",
+      "script": "from redline.sheet import find, by_layer, get_tag\n\n\ndef apply(doc):\n    m = find(doc, 'M-4')\n    if m is None:\n        return []\n    ys = []\n    for ln in by_layer(doc, 'ROW'):\n        if ln.dxftype() == 'LINE':\n            ys += [ln.dxf.start.y, ln.dxf.end.y]\n    lo, hi = (min(ys), max(ys)) if ys else (0.0, 60.0)\n    p = m.dxf.insert\n    if p.y > hi:\n        ny = hi - 1.0\n    elif p.y < lo:\n        ny = lo + 1.0\n    else:\n        return []\n    dy = ny - p.y\n    # City wants meters inside the ROW, not on the line, so stop 1 ft inside.\n    m.dxf.insert = (p.x, ny, p.z)\n    changed = ['M-4']\n    for t in by_layer(doc, 'ANNO'):\n        kind = t.dxftype()\n        if kind not in ('TEXT', 'MTEXT'):\n            continue\n        txt = t.dxf.text if kind == 'TEXT' else t.text\n        tag = get_tag(t)\n        if 'M-4' not in txt and tag.get('id') != 'M-4' and tag.get('ref') != 'M-4':\n            continue\n        q = t.dxf.insert\n        t.dxf.insert = (q.x, q.y + dy, q.z)\n        if kind == 'TEXT' and t.dxf.hasattr('align_point'):\n            a = t.dxf.align_point\n            t.dxf.align_point = (a.x, a.y + dy, a.z)\n        tid = tag.get('id')\n        if tid and tid not in changed:\n            changed.append(tid)\n    return changed\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.26283775880219906,
+        0.322253000923361,
+        0.27511989706398404,
+        0.3791935980301631
+      ]
+    },
+    {
+      "rule": "PERMIT_BLOCK",
+      "delta": 4,
+      "status": "fixed",
+      "changed_ids": [
+        "STAMP-SEWER"
+      ],
+      "before": {
+        "rule": "PERMIT_BLOCK",
+        "status": "fail",
+        "measured": 0,
+        "limit": 1,
+        "units": "match",
+        "clause": "Appendix D – Plan Notes and Permit Blocks",
+        "entity_ids": [
+          "STAMP-SEWER"
+        ],
+        "message": "STAMPS does not match reference/public_sewer_stamp.txt."
+      },
+      "after": {
+        "rule": "PERMIT_BLOCK",
+        "status": "pass",
+        "measured": 1,
+        "limit": 1,
+        "units": "match",
+        "clause": "Appendix D – Plan Notes and Permit Blocks",
+        "entity_ids": [
+          "STAMP-SEWER"
+        ],
+        "message": "STAMPS matches reference/public_sewer_stamp.txt."
+      },
+      "units": "match",
+      "clause": "Appendix D – Plan Notes and Permit Blocks",
+      "summary": "Added the Raleigh Water public sewer permit block (STAMP-SEWER) to the STAMPS layer with the City text copied exactly; the stamp now matches the reference (1 of 1), per Appendix D – Plan Notes and Permit Blocks.",
+      "task_id": "msg_db437ba1-1dd3-405d-bccc-58074333dd48_1",
+      "title": "Public sewer permit block on the utility sheet",
+      "task_title": "Add permit blocks to C4.00",
+      "comment": "Please add the public sewer permit block to the cover sheet, utility sheet(s) and profile sheet.",
+      "case": "SPR-0084-2024",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/5bbd27aa-9cb8-4f02-9571-de99346b1887?tab=reviews",
+      "script": "from redline.sheet import by_layer, find, set_tag\n\nSTAMP_TEXT = \"\\n\".join([\n    \"Public\",\n    \"Sewer Collection / Extension System\",\n    \"Raleigh Water consents to the connection and extension of the City's public\",\n    \"sewer system as shown on this plan. The material and construction methods\",\n    \"used for this project shall conform to the standards and specifications of the\",\n    \"Raleigh Water Handbook.\",\n    \"Raleigh Water Permit #\",\n    \"_________________________________________\",\n    \"JAN2025\",\n])\n\n\ndef apply(doc):\n    msp = doc.modelspace()\n    if \"STAMPS\" not in doc.layers:\n        doc.layers.add(\"STAMPS\")\n\n    existing = find(doc, \"STAMP-SEWER\")\n    if existing is not None and existing.dxftype() == \"MTEXT\":\n        existing.text = STAMP_TEXT\n        existing.dxf.layer = \"STAMPS\"\n        set_tag(existing, id=\"STAMP-SEWER\")\n        return [\"STAMP-SEWER\"]\n    if existing is not None:\n        msp.delete_entity(existing)\n\n    height = 1.5\n    width = 70.0\n    insert = (5.0, -10.0)\n    others = [e for e in by_layer(doc, \"STAMPS\") if e.dxftype() == \"MTEXT\"]\n    if others:\n        ref = min(others, key=lambda e: e.dxf.insert.y)\n        height = ref.dxf.get(\"char_height\", height) or height\n        width = ref.dxf.get(\"width\", width) or width\n        insert = (ref.dxf.insert.x, ref.dxf.insert.y - 14 * height)\n\n    stamp = msp.add_mtext(\n        STAMP_TEXT,\n        dxfattribs={\n            \"layer\": \"STAMPS\",\n            \"insert\": insert,\n            \"char_height\": height,\n            \"width\": width,\n            \"attachment_point\": 1,\n        },\n    )\n    set_tag(stamp, id=\"STAMP-SEWER\")\n    return [\"STAMP-SEWER\"]\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.036203064685928175,
+        0.4569098184056633,
+        0.08650134518657153,
+        0.5191789204108137
+      ]
+    },
+    {
+      "rule": "NOTES_CURRENT",
+      "delta": 5,
+      "status": "fixed",
+      "changed_ids": [
+        "NOTES-1"
+      ],
+      "before": {
+        "rule": "NOTES_CURRENT",
+        "status": "fail",
+        "measured": 0,
+        "limit": 1,
+        "units": "match",
+        "clause": "Raleigh Water Standard Utility Notes (published 2025-03-13)",
+        "entity_ids": [
+          "NOTES-1"
+        ],
+        "message": "NOTES does not match reference/standard_utility_notes.txt."
+      },
+      "after": {
+        "rule": "NOTES_CURRENT",
+        "status": "pass",
+        "measured": 1,
+        "limit": 1,
+        "units": "match",
+        "clause": "Raleigh Water Standard Utility Notes (published 2025-03-13)",
+        "entity_ids": [
+          "NOTES-1"
+        ],
+        "message": "NOTES matches reference/standard_utility_notes.txt."
+      },
+      "units": "match",
+      "clause": "Raleigh Water Standard Utility Notes (published 2025-03-13)",
+      "summary": "Replaced the outdated notes in NOTES-1 with the current Raleigh Water Standard Utility Notes (JAN2025). The notes now match the City text (measured 1, required 1) per the Raleigh Water Standard Utility Notes (published 2025-03-13).",
+      "task_id": "msg_ac819042-42e2-4f01-94e0-4e15431e1d91_1",
+      "title": "Standard utility notes match the current City text",
+      "task_title": "Add COR standard utility notes.",
+      "comment": "Add updated standard utility notes.",
+      "case": "SPR-0013-2025",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/4092c2f5-bcab-4057-a0b4-8ce438ad8b9d?tab=reviews",
+      "script": "from redline.sheet import find\n\nNOTES = \"\"\"STANDARD UTILITY NOTES\n1. All materials & construction methods shall be in accordance with City of Raleigh design standards,\ndetails & specifications (reference: CORPUD Handbook, current edition)\n2. Utility separation requirements:\na. A distance of 100’ shall be maintained between sanitary sewer & any private or public water\nsupply source such as an impounded reservoir used as a source of drinking water. If adequate\nlateral separation cannot be achieved, ferrous sanitary sewer pipe shall be specified & installed\nto waterline specifications. However, the minimum separation shall not be less than 25’ from a\nprivate well or 50’ from a public well.\nb. When installing water &/or sewer mains, the horizontal separation between utilities shall be 10’.\nIf this separation cannot be maintained due to existing conditions, the variation allowed is the\nwater main in a separate trench with the elevation of the water main at least 18” above the top\nof the sewer & must be approved by the Public Utilities Director. All distances are measured\nfrom outside diameter to outside diameter.\nc. Where it is impossible to obtain proper separation, or anytime a sanitary sewer main passes\nover a watermain, DIP materials or steel encasement extended 10’ on each side of crossing\nmust be specified & installed to waterline specification.\nd. 5.0’ minimum horizontal separation is required between all sanitary sewer & storm sewer\nfacilities, unless DIP material is specified for sanitary sewer.\ne. Maintain 18” min. vertical separation at all watermain & RCP storm drain crossings; maintain\n18” min. vertical separation at all sanitary sewer & RCP stormdrain crossings. Where adequate\nseparations cannot be achieved, specify DIP materials & a concrete cradle having 6” min.\nclearance (per CORPUD details W-41 & S-49).\nf. All other underground utilities shall cross water & sewer facilities with 18” min. vertical\nseparation required.\n3. Any necessary field revisions are subject to review & approval of an amended plan&/or profile by the City\nof Raleigh Public Utilities Department prior to construction.\n4. Developer shall provide 30 days advance written notice to owner for any work required within an existing\nCity of Raleigh Utility Easement traversing private property.\n5. Contractor shall maintain continuous water & sewer service to existing residences & businesses\nthroughout construction of project. Any necessary service interruptions shall be preceded by a 24-hour\nadvance notice to the City of Raleigh Public Utilities Department.\n6. SEWER BYPASS PUMPING – A bypass plan sealed by an NC Professional Engineer stall be provided\nto Raleigh Water Prior to pumping operations for approval. The operations and equipment shall comply\nwith the Public Utilities Handbook.\n7. 3.0’ minimum cover is required on all water mains & sewer force mains. 4.0’ minimum cover is required\non all reuse mains.\n8. It is the developer’s responsibility to abandon or remove existing water & sewer services not being used\nin redevelopment of a site unless otherwise directed by the City of Raleigh Public Utilities Department.\nThis included abandoning tap at main & removal of service from ROW or easement per CORPUD\nHandbook procedure.\n9. Install water services with meters located at ROW or within a 2’x2’ Waterline Easement immediately\nadjacent. NOTE: it is the applicant’s responsibility to properly size the water service for each connection\nto provide adequate flow & pressure.\n10. Inspections of 4” and larger water mains of the private distribution system will be inspected as part of the\ninfrastructure permit.\n11. Private sewer mains as part of a collection system are permitted and inspected under the private\ninfrastructure permit for sewer.\n12. Any water or sewer services on private property that will be installed under Construction Drawings may\nrequire a Plumbing Utility Permit in the City of Raleigh. Consult with the Engineering Inspection\nCoordinator during the pre-construction meeting on the necessary permits.\n13. Install sewer services with cleanouts located at ROW or easement line & spaced per the current NC\nPlumbing Code.\n14. Pressure reducing valved are required on all water services exceeding 80 psi; backwater valves are\nrequired on all sanitary sewer services having building drains lower than 1.0’ above the next upstream\nmanhole.\n15. All environmental permits applicable to the project must be obtained from NCDWQ, USACE &/or FEMA\nfor any riparian buffer, wetland &/or floodplain impacts (respectively) prior to construction.\n16. NCDOT / Railroad Encroachment Agreements are required for any utility work (including main\nextensions & service taps) within state or railroad ROW prior to construction.\n17. Grease Interceptor / Oil Water Separator sizing calculations & installation specifications shall be\napproved by the RW FOG Program Coordinator prior to issuance of a UC and/or Building Permit.\nContact (919) 996-4516 of fog@raleighnc.gov for more information.\n18. Cross-connection control protection devices are required based on the degree of health hazard involved\nas listed in Appendix B of the Rules Governing Public Water Systems in North Carolina.\n19. The devices shall meet the American Society of Sanitary Engineering (ASSE) standards and be on the\nUniversity of Southern California approval list.\n20. The device and installation shall meet the guidelines of Appendix A – Guidelines and Requirements of\nthe Cross Connection Program in Raleigh’s Service Area.\n21. The devices shall be installed & tested (both, initial & periodic testing thereafter) in accordance with the\nmanufacturer’s recommendations or the local cross connection control program, whichever is more\nstringent. Contact cross.connection@raleighnc.gov for more information.\n22. NOTICE for projects that involve an oversized main or urban main replacement. Any City reimbursement\ngreater than $250,000.00 must undergo the public bidding process.\n23. Private sub-metering – No resale of water shall occur without the approval of the North Carolina Utility\nCommission. Sub-metering shall be in accordance with Section 1400 of the “SAFE DRINKING WATER\nACT”.\nJAN2025\"\"\"\n\n\ndef apply(doc) -> list[str]:\n    notes = find(doc, \"NOTES-1\")\n    if notes is None or notes.dxftype() != \"MTEXT\" or notes.dxf.layer != \"NOTES\":\n        raise RuntimeError(\"NOTES-1 MTEXT on layer NOTES not found\")\n    notes.text = NOTES\n    return [\"NOTES-1\"]\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.7117206690841034,
+        0.056786703601108005,
+        0.9725698912153468,
+        0.6809863418988821
+      ]
+    },
+    {
+      "rule": "WS_SEPARATION",
+      "delta": 6,
+      "status": "needs engineer",
+      "changed_ids": [],
+      "before": {
+        "rule": "WS_SEPARATION",
+        "status": "fail",
+        "measured": 6.0,
+        "limit": 10,
+        "units": "ft",
+        "clause": "Standard Utility Notes 2.b (10 ft horizontal separation)",
+        "entity_ids": [
+          "WM-1",
+          "SS-2"
+        ],
+        "message": "WM-1 is 6.0 ft from SS-2; min 10 ft.",
+        "engineer_only": true
+      },
+      "after": {
+        "rule": "WS_SEPARATION",
+        "status": "fail",
+        "measured": 6.0,
+        "limit": 10,
+        "units": "ft",
+        "clause": "Standard Utility Notes 2.b (10 ft horizontal separation)",
+        "entity_ids": [
+          "WM-1",
+          "SS-2"
+        ],
+        "message": "WM-1 is 6.0 ft from SS-2; min 10 ft.",
+        "engineer_only": true
+      },
+      "units": "ft",
+      "clause": "Standard Utility Notes 2.b (10 ft horizontal separation)",
+      "summary": null,
+      "task_id": "msg_65c56488-dec3-4da0-a03f-cff62adbb184_1",
+      "title": "Water and sewer horizontal separation",
+      "task_title": "WM-1 is 6.0 ft from SS-2; min 10 ft.",
+      "comment": "Ensure the water and sewer lines have proper horizontal and vertical separation. Where this isn't possible follow City of Raleigh specifications. (Tarik Drive) UPDATE 3.31.2022: Concerns about horizontal spacing remain. Reference standard utility notes 2B and 2C. Station 11+75 on Tarik Dr, still only has less that 10' horizontal separation. This is not the only instance, please review. UPDATE 5/2/2022: Spoke in express about checking these again. Waiting for communication.",
+      "case": "SPR-0002-2022",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/fb022191-bf6d-4f3a-bcd4-8845455b8f72?tab=reviews",
+      "script": null,
+      "needs_engineer": "WM-1 is 6.0 ft from sewer main SS-2, and Standard Utility Notes 2.b requires at least 10 ft of horizontal separation. Near the existing storm culvert EX-STORM-1, which cannot be moved, do you want to shift WM-1 away from SS-2 to get 10 ft (and if so, which way and how far, given the 5 ft minimum between the water main and the storm structure), or keep the 6 ft spacing and use an approved alternative (for example, ductile iron pipe or added vertical separation)?",
+      "verdict": null,
+      "box": [
+        0.03327874605216984,
+        0.37611572791628195,
+        0.68598666510703,
+        0.4332102185287781
+      ]
+    }
+  ],
+  "counts": {
+    "fixed": 5,
+    "needs_engineer": 1
+  },
+  "before_image": "data/before.svg",
+  "after_image": "data/after.svg",
+  "aspect": 2.6312711603570333
+}

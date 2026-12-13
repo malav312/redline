@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461388.5419907407
+2461388.5876041665
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461388.5419907407
+2461388.587615741
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-10E
+153
   9
 $SURFTAB1
  70
@@ -937,7 +937,7 @@ $FINGERPRINTGUID
   9
 $VERSIONGUID
   2
-{30919A17-14FE-41D3-9029-15B34FB46022}
+{64491D66-7E87-4613-B121-1250F9FCFE36}
   9
 $EXTNAMES
 290
@@ -6449,70 +6449,6 @@ AcDbText
   0
 LWPOLYLINE
   5
-B8
-330
-17
-100
-AcDbEntity
-  8
-SS-MAIN
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.2
- 10
-330.0
- 20
-22.0
- 10
-790.0
- 20
-22.0
-1001
-REDLINE
-1000
-id=SS-2;size_in=8;from=MH-2;to=MH-3
-  0
-TEXT
-  5
-B9
-330
-17
-100
-AcDbEntity
-  8
-ANNO
-100
-AcDbText
- 10
-560.0
- 20
-16.0
- 30
-0.0
- 40
-3.5
-  1
-460 LF 8" PVC SS
- 72
-1
- 11
-560.0
- 21
-16.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
 BA
 330
 17
@@ -6987,7 +6923,7 @@ AcDbText
  40
 3.5
   1
-30' SS ESMT
+20' SS ESMT
  50
 90.0
  72
@@ -7379,7 +7315,7 @@ METER
  10
 395.0
  20
-75.0
+59.0
  30
 0.0
 1001
@@ -7611,55 +7547,55 @@ AcDbMText
  71
 1
   3
-STANDARD UTILITY NOTES\P1. All materials & construction methods shall be in accordance with City of Raleigh design standards,\Pdetails & specifications (reference: CORPUD Handbook, 2019 edition)\P2. Utility separation requirements:\Pa. A distance of 
+STANDARD UTILITY NOTES\P1. All materials & construction methods shall be in accordance with City of Raleigh design standards,\Pdetails & specifications (reference: CORPUD Handbook, current edition)\P2. Utility separation requirements:\Pa. A distance 
   3
-100’ shall be maintained between sanitary sewer & any private or public water\Psupply source such as an impounded reservoir used as a source of drinking water. If adequate\Plateral separation cannot be achieved, ferrous sanitary sewer pipe shall be s
+of 100’ shall be maintained between sanitary sewer & any private or public water\Psupply source such as an impounded reservoir used as a source of drinking water. If adequate\Plateral separation cannot be achieved, ferrous sanitary sewer pipe shall b
   3
-pecified & installed\Pto waterline specifications. However, the minimum separation shall not be less than 25’ from a\Pprivate well or 50’ from a public well.\Pb. When installing water &/or sewer mains, the horizontal separation between utilities shal
+e specified & installed\Pto waterline specifications. However, the minimum separation shall not be less than 25’ from a\Pprivate well or 50’ from a public well.\Pb. When installing water &/or sewer mains, the horizontal separation between utilities s
   3
-l be 10’.\PIf this separation cannot be maintained due to existing conditions, the variation allowed is the\Pwater main in a separate trench with the elevation of the water main at least 18” above the top\Pof the sewer & must be approved by the Publi
+hall be 10’.\PIf this separation cannot be maintained due to existing conditions, the variation allowed is the\Pwater main in a separate trench with the elevation of the water main at least 18” above the top\Pof the sewer & must be approved by the Pu
   3
-c Utilities Director. All distances are measured\Pfrom outside diameter to outside diameter.\Pc. Where it is impossible to obtain proper separation, or anytime a sanitary sewer main passes\Pover a watermain, DIP materials or steel encasement extended
+blic Utilities Director. All distances are measured\Pfrom outside diameter to outside diameter.\Pc. Where it is impossible to obtain proper separation, or anytime a sanitary sewer main passes\Pover a watermain, DIP materials or steel encasement exten
   3
- 10’ on each side of crossing\Pmust be specified & installed to waterline specification.\Pd. 3.0’ minimum horizontal separation is required between all sanitary sewer & storm sewer\Pfacilities, unless DIP material is specified for sanitary sewer.\Pe.
+ded 10’ on each side of crossing\Pmust be specified & installed to waterline specification.\Pd. 5.0’ minimum horizontal separation is required between all sanitary sewer & storm sewer\Pfacilities, unless DIP material is specified for sanitary sewer.\
   3
- Maintain 18” min. vertical separation at all watermain & RCP storm drain crossings; maintain\P18” min. vertical separation at all sanitary sewer & RCP stormdrain crossings. Where adequate\Pseparations cannot be achieved, specify DIP materials & a co
+Pe. Maintain 18” min. vertical separation at all watermain & RCP storm drain crossings; maintain\P18” min. vertical separation at all sanitary sewer & RCP stormdrain crossings. Where adequate\Pseparations cannot be achieved, specify DIP materials & a
   3
-ncrete cradle having 6” min.\Pclearance (per CORPUD details W-41 & S-49).\Pf. All other underground utilities shall cross water & sewer facilities with 18” min. vertical\Pseparation required.\P3. Any necessary field revisions are subject to review & 
+ concrete cradle having 6” min.\Pclearance (per CORPUD details W-41 & S-49).\Pf. All other underground utilities shall cross water & sewer facilities with 18” min. vertical\Pseparation required.\P3. Any necessary field revisions are subject to review
   3
-approval of an amended plan&/or profile by the City\Pof Raleigh Public Utilities Department prior to construction.\P4. Developer shall provide 30 days advance written notice to owner for any work required within an existing\PCity of Raleigh Utility E
+ & approval of an amended plan&/or profile by the City\Pof Raleigh Public Utilities Department prior to construction.\P4. Developer shall provide 30 days advance written notice to owner for any work required within an existing\PCity of Raleigh Utilit
   3
-asement traversing private property.\P5. Contractor shall maintain continuous water & sewer service to existing residences & businesses\Pthroughout construction of project. Any necessary service interruptions shall be preceded by a 24-hour\Padvance n
+y Easement traversing private property.\P5. Contractor shall maintain continuous water & sewer service to existing residences & businesses\Pthroughout construction of project. Any necessary service interruptions shall be preceded by a 24-hour\Padvanc
   3
-otice to the City of Raleigh Public Utilities Department.\P6. SEWER BYPASS PUMPING – A bypass plan sealed by an NC Professional Engineer stall be provided\Pto Raleigh Water Prior to pumping operations for approval. The operations and equipment shall 
+e notice to the City of Raleigh Public Utilities Department.\P6. SEWER BYPASS PUMPING – A bypass plan sealed by an NC Professional Engineer stall be provided\Pto Raleigh Water Prior to pumping operations for approval. The operations and equipment sha
   3
-comply\Pwith the Public Utilities Handbook.\P7. 3.0’ minimum cover is required on all water mains & sewer force mains. 4.0’ minimum cover is required\Pon all reuse mains.\P8. It is the developer’s responsibility to abandon or remove existing water & 
+ll comply\Pwith the Public Utilities Handbook.\P7. 3.0’ minimum cover is required on all water mains & sewer force mains. 4.0’ minimum cover is required\Pon all reuse mains.\P8. It is the developer’s responsibility to abandon or remove existing water
   3
-sewer services not being used\Pin redevelopment of a site unless otherwise directed by the City of Raleigh Public Utilities Department.\PThis included abandoning tap at main & removal of service from ROW or easement per CORPUD\PHandbook procedure.\P9
+ & sewer services not being used\Pin redevelopment of a site unless otherwise directed by the City of Raleigh Public Utilities Department.\PThis included abandoning tap at main & removal of service from ROW or easement per CORPUD\PHandbook procedure.
   3
-. Install water services with meters located at ROW or within a 2’x2’ Waterline Easement immediately\Padjacent. NOTE: it is the applicant’s responsibility to properly size the water service for each connection\Pto provide adequate flow & pressure.\P1
+\P9. Install water services with meters located at ROW or within a 2’x2’ Waterline Easement immediately\Padjacent. NOTE: it is the applicant’s responsibility to properly size the water service for each connection\Pto provide adequate flow & pressure.
   3
-0. Inspections of 4” and larger water mains of the private distribution system will be inspected as part of the\Pinfrastructure permit.\P11. Private sewer mains as part of a collection system are permitted and inspected under the private\Pinfrastruct
+\P10. Inspections of 4” and larger water mains of the private distribution system will be inspected as part of the\Pinfrastructure permit.\P11. Private sewer mains as part of a collection system are permitted and inspected under the private\Pinfrastr
   3
-ure permit for sewer.\P12. Any water or sewer services on private property that will be installed under Construction Drawings may\Prequire a Plumbing Utility Permit in the City of Raleigh. Consult with the Engineering Inspection\PCoordinator during t
+ucture permit for sewer.\P12. Any water or sewer services on private property that will be installed under Construction Drawings may\Prequire a Plumbing Utility Permit in the City of Raleigh. Consult with the Engineering Inspection\PCoordinator durin
   3
-he pre-construction meeting on the necessary permits.\P13. Install sewer services with cleanouts located at ROW or easement line & spaced per the current NC\PPlumbing Code.\P14. Pressure reducing valved are required on all water services exceeding 80
+g the pre-construction meeting on the necessary permits.\P13. Install sewer services with cleanouts located at ROW or easement line & spaced per the current NC\PPlumbing Code.\P14. Pressure reducing valved are required on all water services exceeding
   3
- psi; backwater valves are\Prequired on all sanitary sewer services having building drains lower than 1.0’ above the next upstream\Pmanhole.\P15. All environmental permits applicable to the project must be obtained from NCDWQ, USACE &/or FEMA\Pfor an
+ 80 psi; backwater valves are\Prequired on all sanitary sewer services having building drains lower than 1.0’ above the next upstream\Pmanhole.\P15. All environmental permits applicable to the project must be obtained from NCDWQ, USACE &/or FEMA\Pfor
   3
-y riparian buffer, wetland &/or floodplain impacts (respectively) prior to construction.\P16. NCDOT / Railroad Encroachment Agreements are required for any utility work (including main\Pextensions & service taps) within state or railroad ROW prior to
+ any riparian buffer, wetland &/or floodplain impacts (respectively) prior to construction.\P16. NCDOT / Railroad Encroachment Agreements are required for any utility work (including main\Pextensions & service taps) within state or railroad ROW prior
   3
- construction.\P17. Grease Interceptor / Oil Water Separator sizing calculations & installation specifications shall be\Papproved by the RW FOG Program Coordinator prior to issuance of a UC and/or Building Permit.\PContact (919) 996-4516 of fog@ralei
+ to construction.\P17. Grease Interceptor / Oil Water Separator sizing calculations & installation specifications shall be\Papproved by the RW FOG Program Coordinator prior to issuance of a UC and/or Building Permit.\PContact (919) 996-4516 of fog@ra
   3
-ghnc.gov for more information.\P18. Cross-connection control protection devices are required based on the degree of health hazard involved\Pas listed in Appendix B of the Rules Governing Public Water Systems in North Carolina.\P19. The devices shall 
+leighnc.gov for more information.\P18. Cross-connection control protection devices are required based on the degree of health hazard involved\Pas listed in Appendix B of the Rules Governing Public Water Systems in North Carolina.\P19. The devices sha
   3
-meet the American Society of Sanitary Engineering (ASSE) standards and be on the\PUniversity of Southern California approval list.\P20. The device and installation shall meet the guidelines of Appendix A – Guidelines and Requirements of\Pthe Cross Co
+ll meet the American Society of Sanitary Engineering (ASSE) standards and be on the\PUniversity of Southern California approval list.\P20. The device and installation shall meet the guidelines of Appendix A – Guidelines and Requirements of\Pthe Cross
   3
-nnection Program in Raleigh’s Service Area.\P21. The devices shall be installed & tested (both, initial & periodic testing thereafter) in accordance with the\Pmanufacturer’s recommendations or the local cross connection control program, whichever is 
+ Connection Program in Raleigh’s Service Area.\P21. The devices shall be installed & tested (both, initial & periodic testing thereafter) in accordance with the\Pmanufacturer’s recommendations or the local cross connection control program, whichever 
   3
-more\Pstringent. Contact cross.connection@raleighnc.gov for more information.\P22. NOTICE for projects that involve an oversized main or urban main replacement. Any City reimbursement\Pgreater than $250,000.00 must undergo the public bidding process.
+is more\Pstringent. Contact cross.connection@raleighnc.gov for more information.\P22. NOTICE for projects that involve an oversized main or urban main replacement. Any City reimbursement\Pgreater than $250,000.00 must undergo the public bidding proce
   1
-\P23. Private sub-metering – No resale of water shall occur without the approval of the North Carolina Utility\PCommission. Sub-metering shall be in accordance with Section 1400 of the “SAFE DRINKING WATER\PACT”.\PJAN2025\P
+ss.\P23. Private sub-metering – No resale of water shall occur without the approval of the North Carolina Utility\PCommission. Sub-metering shall be in accordance with Section 1400 of the “SAFE DRINKING WATER\PACT”.\PJAN2025
 1001
 REDLINE
 1000
@@ -7937,7 +7873,839 @@ AcDbText
   0
 LWPOLYLINE
   5
-10B
+100
+330
+17
+100
+AcDbEntity
+  8
+SS-MAIN
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.2
+ 10
+330.0
+ 20
+22.0
+ 10
+560.0
+ 20
+22.0
+1001
+REDLINE
+1000
+id=SS-2a;size_in=8;from=MH-2;to=MH-2A
+  0
+LWPOLYLINE
+  5
+101
+330
+17
+100
+AcDbEntity
+  8
+SS-MAIN
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.2
+ 10
+560.0
+ 20
+22.0
+ 10
+790.0
+ 20
+22.0
+1001
+REDLINE
+1000
+id=SS-2b;size_in=8;from=MH-2A;to=MH-3
+  0
+INSERT
+  5
+102
+330
+17
+100
+AcDbEntity
+  8
+SS-MH
+100
+AcDbBlockReference
+  2
+MH
+ 10
+560.0
+ 20
+22.0
+ 30
+0.0
+1001
+REDLINE
+1000
+id=MH-2A
+  0
+TEXT
+  5
+104
+330
+17
+100
+AcDbEntity
+  8
+ANNO
+100
+AcDbText
+ 10
+445.0
+ 20
+16.0
+ 30
+0.0
+ 40
+3.5
+  1
+230 LF 8" PVC SS
+ 72
+1
+ 11
+445.0
+ 21
+16.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+1001
+REDLINE
+1000
+id=LBL-SS-2a
+  0
+TEXT
+  5
+105
+330
+17
+100
+AcDbEntity
+  8
+ANNO
+100
+AcDbText
+ 10
+675.0
+ 20
+16.0
+ 30
+0.0
+ 40
+3.5
+  1
+230 LF 8" PVC SS
+ 72
+1
+ 11
+675.0
+ 21
+16.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+1001
+REDLINE
+1000
+id=LBL-SS-2b
+  0
+TEXT
+  5
+112
+330
+17
+100
+AcDbEntity
+  8
+ANNO
+100
+AcDbText
+ 10
+1047.5
+ 20
+-119.0
+ 30
+0.0
+ 40
+3.5
+  1
+30' SAN SWR ESMT
+ 50
+-90.0
+ 72
+1
+ 11
+1047.5
+ 21
+-119.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+1001
+REDLINE
+1000
+id=ESMT-1-LBL
+  0
+MTEXT
+  5
+12B
+330
+17
+100
+AcDbEntity
+  8
+STAMPS
+100
+AcDbMText
+ 10
+5.0
+ 20
+-10.0
+ 30
+0.0
+ 40
+1.5
+ 41
+70.0
+ 71
+1
+  3
+Public\PSewer Collection / Extension System\PRaleigh Water consents to the connection and extension of the City's public\Psewer system as shown on this plan. The material and construction methods\Pused for this project shall conform to the standards 
+  1
+and specifications of the\PRaleigh Water Handbook.\PRaleigh Water Permit #\P_________________________________________\PJAN2025
+1001
+REDLINE
+1000
+id=STAMP-SEWER
+  0
+LWPOLYLINE
+  5
+144
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbPolyline
+ 90
+86
+ 70
+1
+ 10
+324.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+335.8
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+347.6
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+359.4
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+371.2
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+383.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+394.8
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+406.6
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+418.4
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+430.2
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+442.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+453.8
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+465.6
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+477.4
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+489.2
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+501.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+512.8
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+524.6
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+536.4
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+548.2
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+560.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+571.8
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+583.6
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+595.4
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+607.2
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+619.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+630.8
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+642.6
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+654.4
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+666.2
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+678.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+689.8
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+701.6
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+713.4
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+725.2
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+737.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+748.8
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+760.6
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+772.4
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+784.2
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+796.0
+ 20
+7.2759208731241465
+ 42
+0.55
+ 10
+796.0
+ 20
+15.517280582082764
+ 42
+0.55
+ 10
+796.0
+ 20
+23.75864029104138
+ 42
+0.55
+ 10
+796.0
+ 20
+32.0
+ 42
+0.55
+ 10
+784.2
+ 20
+32.0
+ 42
+0.55
+ 10
+772.4
+ 20
+32.0
+ 42
+0.55
+ 10
+760.6
+ 20
+32.0
+ 42
+0.55
+ 10
+748.8
+ 20
+32.0
+ 42
+0.55
+ 10
+737.0
+ 20
+32.0
+ 42
+0.55
+ 10
+725.2
+ 20
+32.0
+ 42
+0.55
+ 10
+713.4
+ 20
+32.0
+ 42
+0.55
+ 10
+701.6
+ 20
+32.0
+ 42
+0.55
+ 10
+689.8
+ 20
+32.0
+ 42
+0.55
+ 10
+678.0
+ 20
+32.0
+ 42
+0.55
+ 10
+666.2
+ 20
+32.0
+ 42
+0.55
+ 10
+654.4
+ 20
+32.0
+ 42
+0.55
+ 10
+642.6
+ 20
+32.0
+ 42
+0.55
+ 10
+630.8
+ 20
+32.0
+ 42
+0.55
+ 10
+619.0
+ 20
+32.0
+ 42
+0.55
+ 10
+607.2
+ 20
+32.0
+ 42
+0.55
+ 10
+595.4
+ 20
+32.0
+ 42
+0.55
+ 10
+583.6
+ 20
+32.0
+ 42
+0.55
+ 10
+571.8
+ 20
+32.0
+ 42
+0.55
+ 10
+560.0
+ 20
+32.0
+ 42
+0.55
+ 10
+548.2
+ 20
+32.0
+ 42
+0.55
+ 10
+536.4
+ 20
+32.0
+ 42
+0.55
+ 10
+524.6
+ 20
+32.0
+ 42
+0.55
+ 10
+512.8
+ 20
+32.0
+ 42
+0.55
+ 10
+501.0
+ 20
+32.0
+ 42
+0.55
+ 10
+489.2
+ 20
+32.0
+ 42
+0.55
+ 10
+477.4
+ 20
+32.0
+ 42
+0.55
+ 10
+465.6
+ 20
+32.0
+ 42
+0.55
+ 10
+453.8
+ 20
+32.0
+ 42
+0.55
+ 10
+442.0
+ 20
+32.0
+ 42
+0.55
+ 10
+430.2
+ 20
+32.0
+ 42
+0.55
+ 10
+418.4
+ 20
+32.0
+ 42
+0.55
+ 10
+406.6
+ 20
+32.0
+ 42
+0.55
+ 10
+394.8
+ 20
+32.0
+ 42
+0.55
+ 10
+383.0
+ 20
+32.0
+ 42
+0.55
+ 10
+371.2
+ 20
+32.0
+ 42
+0.55
+ 10
+359.4
+ 20
+32.0
+ 42
+0.55
+ 10
+347.6
+ 20
+32.0
+ 42
+0.55
+ 10
+335.8
+ 20
+32.0
+ 42
+0.55
+ 10
+324.0
+ 20
+32.0
+ 42
+0.55
+ 10
+324.0
+ 20
+23.75864029104138
+ 42
+0.55
+ 10
+324.0
+ 20
+15.517280582082766
+ 42
+0.55
+  0
+LWPOLYLINE
+  5
+145
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbPolyline
+ 90
+3
+ 70
+1
+ 10
+802.0
+ 20
+32.0
+ 10
+818.0
+ 20
+32.0
+ 10
+810.0
+ 20
+46.0
+  0
+TEXT
+  5
+146
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbText
+ 10
+810.0
+ 20
+36.6
+ 30
+0.0
+ 40
+4.0
+  1
+1
+ 72
+1
+ 11
+810.0
+ 21
+36.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+147
 330
 17
 100
@@ -8291,7 +9059,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10C
+148
 330
 17
 100
@@ -8321,7 +9089,7 @@ AcDbPolyline
   0
 TEXT
   5
-10D
+149
 330
 17
 100
@@ -8341,13 +9109,1309 @@ AcDbText
  40
 4.0
   1
-1
+2
  72
 1
  11
 1075.0
  21
 10.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+14A
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbPolyline
+ 90
+10
+ 70
+1
+ 10
+386.5
+ 20
+50.5
+ 42
+0.55
+ 10
+395.0
+ 20
+50.5
+ 42
+0.55
+ 10
+403.5
+ 20
+50.5
+ 42
+0.55
+ 10
+403.5
+ 20
+61.5
+ 42
+0.55
+ 10
+403.5
+ 20
+72.5
+ 42
+0.55
+ 10
+403.5
+ 20
+83.5
+ 42
+0.55
+ 10
+395.0
+ 20
+83.5
+ 42
+0.55
+ 10
+386.5
+ 20
+83.5
+ 42
+0.55
+ 10
+386.5
+ 20
+72.5
+ 42
+0.55
+ 10
+386.5
+ 20
+61.5
+ 42
+0.55
+  0
+LWPOLYLINE
+  5
+14B
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbPolyline
+ 90
+3
+ 70
+1
+ 10
+409.5
+ 20
+83.5
+ 10
+425.5
+ 20
+83.5
+ 10
+417.5
+ 20
+97.5
+  0
+TEXT
+  5
+14C
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbText
+ 10
+417.5
+ 20
+88.1
+ 30
+0.0
+ 40
+4.0
+  1
+3
+ 72
+1
+ 11
+417.5
+ 21
+88.1
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+14D
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbPolyline
+ 90
+22
+ 70
+1
+ 10
+-1.0
+ 20
+-40.46246248294679
+ 42
+0.55
+ 10
+10.714285714285714
+ 20
+-40.46246248294679
+ 42
+0.55
+ 10
+22.428571428571427
+ 20
+-40.46246248294679
+ 42
+0.55
+ 10
+34.142857142857146
+ 20
+-40.46246248294679
+ 42
+0.55
+ 10
+45.857142857142854
+ 20
+-40.46246248294679
+ 42
+0.55
+ 10
+57.57142857142857
+ 20
+-40.46246248294679
+ 42
+0.55
+ 10
+69.28571428571429
+ 20
+-40.46246248294679
+ 42
+0.55
+ 10
+81.0
+ 20
+-40.46246248294679
+ 42
+0.55
+ 10
+81.0
+ 20
+-31.346846862210093
+ 42
+0.55
+ 10
+81.0
+ 20
+-22.231231241473395
+ 42
+0.55
+ 10
+81.0
+ 20
+-13.115615620736698
+ 42
+0.55
+ 10
+81.0
+ 20
+-4.0
+ 42
+0.55
+ 10
+69.28571428571429
+ 20
+-4.0
+ 42
+0.55
+ 10
+57.57142857142857
+ 20
+-4.0
+ 42
+0.55
+ 10
+45.857142857142854
+ 20
+-4.0
+ 42
+0.55
+ 10
+34.142857142857146
+ 20
+-4.0
+ 42
+0.55
+ 10
+22.42857142857143
+ 20
+-4.0
+ 42
+0.55
+ 10
+10.714285714285708
+ 20
+-4.0
+ 42
+0.55
+ 10
+-1.0
+ 20
+-4.0
+ 42
+0.55
+ 10
+-1.0
+ 20
+-13.115615620736698
+ 42
+0.55
+ 10
+-1.0
+ 20
+-22.231231241473395
+ 42
+0.55
+ 10
+-1.0
+ 20
+-31.346846862210093
+ 42
+0.55
+  0
+LWPOLYLINE
+  5
+14E
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbPolyline
+ 90
+3
+ 70
+1
+ 10
+87.0
+ 20
+-4.0
+ 10
+103.0
+ 20
+-4.0
+ 10
+95.0
+ 20
+10.0
+  0
+TEXT
+  5
+14F
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbText
+ 10
+95.0
+ 20
+0.5999999999999996
+ 30
+0.0
+ 40
+4.0
+  1
+4
+ 72
+1
+ 11
+95.0
+ 21
+0.5999999999999996
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+150
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbPolyline
+ 90
+142
+ 70
+1
+ 10
+1154.0
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1165.945945945946
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1177.8918918918919
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1189.837837837838
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1201.7837837837837
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1213.7297297297298
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1225.6756756756756
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1237.6216216216217
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1249.5675675675675
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1261.5135135135135
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1273.4594594594594
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1285.4054054054054
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1297.3513513513512
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1309.2972972972973
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1321.2432432432433
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1333.1891891891892
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1345.1351351351352
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1357.081081081081
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1369.027027027027
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1380.972972972973
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1392.918918918919
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1404.8648648648648
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1416.8108108108108
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1428.7567567567567
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1440.7027027027027
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1452.6486486486488
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1464.5945945945946
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1476.5405405405404
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1488.4864864864865
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1500.4324324324325
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1512.3783783783783
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1524.3243243243244
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1536.2702702702702
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1548.2162162162163
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1560.162162162162
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1572.1081081081081
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1584.0540540540542
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1596.0
+ 20
+-145.6049249658936
+ 42
+0.55
+ 10
+1596.0
+ 20
+-133.7930154080732
+ 42
+0.55
+ 10
+1596.0
+ 20
+-121.98110585025279
+ 42
+0.55
+ 10
+1596.0
+ 20
+-110.16919629243239
+ 42
+0.55
+ 10
+1596.0
+ 20
+-98.35728673461199
+ 42
+0.55
+ 10
+1596.0
+ 20
+-86.54537717679159
+ 42
+0.55
+ 10
+1596.0
+ 20
+-74.73346761897119
+ 42
+0.55
+ 10
+1596.0
+ 20
+-62.92155806115079
+ 42
+0.55
+ 10
+1596.0
+ 20
+-51.10964850333039
+ 42
+0.55
+ 10
+1596.0
+ 20
+-39.29773894550999
+ 42
+0.55
+ 10
+1596.0
+ 20
+-27.48582938768959
+ 42
+0.55
+ 10
+1596.0
+ 20
+-15.673919829869192
+ 42
+0.55
+ 10
+1596.0
+ 20
+-3.862010272048792
+ 42
+0.55
+ 10
+1596.0
+ 20
+7.9498992857716075
+ 42
+0.55
+ 10
+1596.0
+ 20
+19.761808843592007
+ 42
+0.55
+ 10
+1596.0
+ 20
+31.573718401412407
+ 42
+0.55
+ 10
+1596.0
+ 20
+43.38562795923281
+ 42
+0.55
+ 10
+1596.0
+ 20
+55.197537517053206
+ 42
+0.55
+ 10
+1596.0
+ 20
+67.0094470748736
+ 42
+0.55
+ 10
+1596.0
+ 20
+78.821356632694
+ 42
+0.55
+ 10
+1596.0
+ 20
+90.6332661905144
+ 42
+0.55
+ 10
+1596.0
+ 20
+102.4451757483348
+ 42
+0.55
+ 10
+1596.0
+ 20
+114.2570853061552
+ 42
+0.55
+ 10
+1596.0
+ 20
+126.0689948639756
+ 42
+0.55
+ 10
+1596.0
+ 20
+137.880904421796
+ 42
+0.55
+ 10
+1596.0
+ 20
+149.6928139796164
+ 42
+0.55
+ 10
+1596.0
+ 20
+161.5047235374368
+ 42
+0.55
+ 10
+1596.0
+ 20
+173.3166330952572
+ 42
+0.55
+ 10
+1596.0
+ 20
+185.1285426530776
+ 42
+0.55
+ 10
+1596.0
+ 20
+196.940452210898
+ 42
+0.55
+ 10
+1596.0
+ 20
+208.7523617687184
+ 42
+0.55
+ 10
+1596.0
+ 20
+220.5642713265388
+ 42
+0.55
+ 10
+1596.0
+ 20
+232.3761808843592
+ 42
+0.55
+ 10
+1596.0
+ 20
+244.1880904421796
+ 42
+0.55
+ 10
+1596.0
+ 20
+256.0
+ 42
+0.55
+ 10
+1584.054054054054
+ 20
+256.0
+ 42
+0.55
+ 10
+1572.1081081081081
+ 20
+256.0
+ 42
+0.55
+ 10
+1560.162162162162
+ 20
+256.0
+ 42
+0.55
+ 10
+1548.2162162162163
+ 20
+256.0
+ 42
+0.55
+ 10
+1536.2702702702702
+ 20
+256.0
+ 42
+0.55
+ 10
+1524.3243243243244
+ 20
+256.0
+ 42
+0.55
+ 10
+1512.3783783783783
+ 20
+256.0
+ 42
+0.55
+ 10
+1500.4324324324325
+ 20
+256.0
+ 42
+0.55
+ 10
+1488.4864864864865
+ 20
+256.0
+ 42
+0.55
+ 10
+1476.5405405405406
+ 20
+256.0
+ 42
+0.55
+ 10
+1464.5945945945946
+ 20
+256.0
+ 42
+0.55
+ 10
+1452.6486486486488
+ 20
+256.0
+ 42
+0.55
+ 10
+1440.7027027027027
+ 20
+256.0
+ 42
+0.55
+ 10
+1428.7567567567567
+ 20
+256.0
+ 42
+0.55
+ 10
+1416.8108108108108
+ 20
+256.0
+ 42
+0.55
+ 10
+1404.8648648648648
+ 20
+256.0
+ 42
+0.55
+ 10
+1392.918918918919
+ 20
+256.0
+ 42
+0.55
+ 10
+1380.972972972973
+ 20
+256.0
+ 42
+0.55
+ 10
+1369.027027027027
+ 20
+256.0
+ 42
+0.55
+ 10
+1357.081081081081
+ 20
+256.0
+ 42
+0.55
+ 10
+1345.1351351351352
+ 20
+256.0
+ 42
+0.55
+ 10
+1333.1891891891892
+ 20
+256.0
+ 42
+0.55
+ 10
+1321.2432432432433
+ 20
+256.0
+ 42
+0.55
+ 10
+1309.2972972972973
+ 20
+256.0
+ 42
+0.55
+ 10
+1297.3513513513512
+ 20
+256.0
+ 42
+0.55
+ 10
+1285.4054054054054
+ 20
+256.0
+ 42
+0.55
+ 10
+1273.4594594594596
+ 20
+256.0
+ 42
+0.55
+ 10
+1261.5135135135135
+ 20
+256.0
+ 42
+0.55
+ 10
+1249.5675675675675
+ 20
+256.0
+ 42
+0.55
+ 10
+1237.6216216216217
+ 20
+256.0
+ 42
+0.55
+ 10
+1225.6756756756756
+ 20
+256.0
+ 42
+0.55
+ 10
+1213.7297297297298
+ 20
+256.0
+ 42
+0.55
+ 10
+1201.7837837837837
+ 20
+256.0
+ 42
+0.55
+ 10
+1189.837837837838
+ 20
+256.0
+ 42
+0.55
+ 10
+1177.8918918918919
+ 20
+256.0
+ 42
+0.55
+ 10
+1165.9459459459458
+ 20
+256.0
+ 42
+0.55
+ 10
+1154.0
+ 20
+256.0
+ 42
+0.55
+ 10
+1154.0
+ 20
+244.1880904421796
+ 42
+0.55
+ 10
+1154.0
+ 20
+232.3761808843592
+ 42
+0.55
+ 10
+1154.0
+ 20
+220.5642713265388
+ 42
+0.55
+ 10
+1154.0
+ 20
+208.7523617687184
+ 42
+0.55
+ 10
+1154.0
+ 20
+196.940452210898
+ 42
+0.55
+ 10
+1154.0
+ 20
+185.1285426530776
+ 42
+0.55
+ 10
+1154.0
+ 20
+173.3166330952572
+ 42
+0.55
+ 10
+1154.0
+ 20
+161.5047235374368
+ 42
+0.55
+ 10
+1154.0
+ 20
+149.6928139796164
+ 42
+0.55
+ 10
+1154.0
+ 20
+137.880904421796
+ 42
+0.55
+ 10
+1154.0
+ 20
+126.0689948639756
+ 42
+0.55
+ 10
+1154.0
+ 20
+114.2570853061552
+ 42
+0.55
+ 10
+1154.0
+ 20
+102.4451757483348
+ 42
+0.55
+ 10
+1154.0
+ 20
+90.6332661905144
+ 42
+0.55
+ 10
+1154.0
+ 20
+78.821356632694
+ 42
+0.55
+ 10
+1154.0
+ 20
+67.0094470748736
+ 42
+0.55
+ 10
+1154.0
+ 20
+55.197537517053206
+ 42
+0.55
+ 10
+1154.0
+ 20
+43.38562795923281
+ 42
+0.55
+ 10
+1154.0
+ 20
+31.573718401412407
+ 42
+0.55
+ 10
+1154.0
+ 20
+19.761808843592007
+ 42
+0.55
+ 10
+1154.0
+ 20
+7.9498992857716075
+ 42
+0.55
+ 10
+1154.0
+ 20
+-3.862010272048792
+ 42
+0.55
+ 10
+1154.0
+ 20
+-15.673919829869192
+ 42
+0.55
+ 10
+1154.0
+ 20
+-27.48582938768959
+ 42
+0.55
+ 10
+1154.0
+ 20
+-39.29773894550999
+ 42
+0.55
+ 10
+1154.0
+ 20
+-51.10964850333039
+ 42
+0.55
+ 10
+1154.0
+ 20
+-62.92155806115079
+ 42
+0.55
+ 10
+1154.0
+ 20
+-74.73346761897119
+ 42
+0.55
+ 10
+1154.0
+ 20
+-86.54537717679159
+ 42
+0.55
+ 10
+1154.0
+ 20
+-98.35728673461199
+ 42
+0.55
+ 10
+1154.0
+ 20
+-110.16919629243239
+ 42
+0.55
+ 10
+1154.0
+ 20
+-121.98110585025279
+ 42
+0.55
+ 10
+1154.0
+ 20
+-133.7930154080732
+ 42
+0.55
+  0
+LWPOLYLINE
+  5
+151
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbPolyline
+ 90
+3
+ 70
+1
+ 10
+1602.0
+ 20
+256.0
+ 10
+1618.0
+ 20
+256.0
+ 10
+1610.0
+ 20
+270.0
+  0
+TEXT
+  5
+152
+330
+17
+100
+AcDbEntity
+  8
+REVISIONS
+ 62
+1
+100
+AcDbText
+ 10
+1610.0
+ 20
+260.6
+ 30
+0.0
+ 40
+4.0
+  1
+5
+ 72
+1
+ 11
+1610.0
+ 21
+260.6
  31
 0.0
 100
@@ -16019,7 +18083,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-13T21:00:28.027689+00:00
+1.4.5 @ 2026-12-13T22:06:10.142046+00:00
   0
 ENDSEC
   0
