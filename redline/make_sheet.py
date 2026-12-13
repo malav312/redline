@@ -44,6 +44,9 @@ MANHOLES = {"MH-1": (60.0, SEWER_Y), "MH-2": (330.0, SEWER_Y), "MH-3": (790.0, S
 LOT_X0, LOT_W, LOT_DEPTH, N_LOTS = 150.0, 70.0, 110.0, 6
 BAD_METER_LOT = 4  # meter planted 15 ft inside this lot
 STORM_BOX = [(595.0, 34.0), (685.0, 34.0), (685.0, 58.0), (595.0, 58.0)]
+BAD_METER_OFFSET = 15.0
+WM_JOG = True  # water main jogs around the storm box to 6 ft from the sewer
+SHEET_NO = "C-4.0"
 ESMT_HALF_WIDTH = 10.0  # planted: 20 ft wide (min 30 for 8-16 in)
 
 
@@ -116,10 +119,11 @@ def build(old_note: bool = True):
     esmt = msp.add_lwpolyline([(x - ESMT_HALF_WIDTH, 0), (x + ESMT_HALF_WIDTH, 0), (x + ESMT_HALF_WIDTH, -275), (x - ESMT_HALF_WIDTH, -275)],
                               close=True, dxfattribs={"layer": "SS-ESMT"})
     set_tag(esmt, id="ESMT-1", main="SS-4")
-    _text(msp, "20' SS ESMT", (x + 22, -140), h=3.5, rot=90, layer="SS-ESMT")
+    _text(msp, f"{ESMT_HALF_WIDTH * 2:g}' SS ESMT", (x + 22, -140), h=3.5, rot=90, layer="SS-ESMT")
 
     # Water main: jogs south around the storm box, 6 ft from the sewer (planted, engineer-only)
-    wm_pts = [(0, WATER_Y), (575, WATER_Y), (595, 28), (685, 28), (705, WATER_Y), (1100, WATER_Y)]
+    wm_pts = [(0, WATER_Y), (575, WATER_Y), (595, 28), (685, 28), (705, WATER_Y), (1100, WATER_Y)] if WM_JOG \
+        else [(0, WATER_Y), (1100, WATER_Y)]
     wm = msp.add_lwpolyline(wm_pts, dxfattribs={"layer": "W-MAIN", "const_width": 1.0})
     set_tag(wm, id="WM-1", size_in=8)
     _text(msp, '8" DIP WATER MAIN', (130, WATER_Y + 5), h=3.5, layer="W-MAIN")
@@ -127,7 +131,7 @@ def build(old_note: bool = True):
     # Services and meters
     for n in range(1, N_LOTS + 1):
         cx = LOT_X0 + (n - 1) * LOT_W + LOT_W / 2
-        my = ROW_N + 15 if n == BAD_METER_LOT else ROW_N - 3
+        my = ROW_N + BAD_METER_OFFSET if n == BAD_METER_LOT else ROW_N - 3
         set_tag(msp.add_line((cx, WATER_Y), (cx, my), dxfattribs={"layer": "W-SVC"}), id=f"SVC-{n}", lot=n)
         m = msp.add_blockref("METER", (cx, my), dxfattribs={"layer": "W-METER"})
         set_tag(m, id=f"M-{n}", lot=n)
@@ -148,18 +152,32 @@ def build(old_note: bool = True):
     # Border and title block
     msp.add_lwpolyline([(-40, -330), (1620, -330), (1620, 270), (-40, 270)], close=True, dxfattribs={"layer": "TITLE"})
     msp.add_lwpolyline([(1150, -330), (1620, -330), (1620, -205), (1150, -205)], close=True, dxfattribs={"layer": "TITLE"})
-    _text(msp, "UTILITY PLAN  C-4.0", (1385, -225), h=7, layer="TITLE")
+    _text(msp, f"UTILITY PLAN  {SHEET_NO}", (1385, -225), h=7, layer="TITLE")
     _text(msp, "SYNTHETIC TOWNHOME SITE · RALEIGH, NC · SCALE 1\"=50'", (1385, -250), h=4, layer="TITLE")
     _text(msp, "REDLINE DEMO SHEET · NOT FOR CONSTRUCTION", (1385, -275), h=4, layer="TITLE")
     _text(msp, "N ↑", (-10, 240), h=8, layer="TITLE")
     return doc
 
 
+def use_variant_b():
+    """A second input: same street, different problems, so the loop is not tuned to one sheet."""
+    global BAD_METER_LOT, BAD_METER_OFFSET, ESMT_HALF_WIDTH, WM_JOG, SHEET_NO
+    MANHOLES["MH-3"] = (840.0, SEWER_Y)   # MH-2 -> MH-3 is 510 ft (max 400)
+    BAD_METER_LOT, BAD_METER_OFFSET = 2, 9.0  # meter 9 ft inside lot 2
+    ESMT_HALF_WIDTH = 12.5                # 25 ft easement (min 30)
+    WM_JOG = False                        # water main stays 20 ft from the sewer: passes
+    SHEET_NO = "C-4.1"
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("-o", "--out", default=str(ROOT / "sheets/plan_v0.dxf"))
     p.add_argument("--current-notes", action="store_true", help="use the current City notes (no planted note problem)")
+    p.add_argument("--variant", choices=["a", "b"], default="a",
+                   help="b: a second sheet with different problems (510 ft run, 25 ft easement, meter 9 ft in lot 2)")
     a = p.parse_args()
+    if a.variant == "b":
+        use_variant_b()
     doc = build(old_note=not a.current_notes)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     doc.saveas(a.out)

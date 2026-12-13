@@ -61,7 +61,7 @@ export function mountReplay(container, review) {
       <button type="button" class="rr-close" aria-label="Close replay">×</button></div>
     <div class="rr-layout">
       <section class="rr-drawing" aria-label="Utility plan sheet">
-        <div class="rr-band"><strong>Utility plan</strong><span>C-4.0</span></div>
+        <div class="rr-band"><strong>Utility plan</strong><span>${review.sheet || 'C-4.0'}</span></div>
         <div class="rr-canvas"><div class="rr-sheet"></div></div>
         <div class="rr-caption"><span class="rr-sheet-state"></span><strong></strong></div>
       </section>
@@ -132,7 +132,7 @@ export function mountReplay(container, review) {
     const board = t >= 3300;
     label(heading, end ? summary : deciding ? 'Needs the engineer' : verifying ? 'Vercel Sandbox re-checks everything'
       : writing ? 'Factory Droids, in parallel' : board ? 'Vercel Board: '+total+' tasks'
-      : 'Checking sheet C-4.0 against '+total+' Raleigh rules');
+      : 'Checking sheet '+(review.sheet || 'C-4.0')+' against the Raleigh rules: '+total+' fail');
     const position = clamp(t / 3100);
     scan.hidden = board;
     scan.style.left = position*100+'%';

@@ -90,8 +90,8 @@ def test_board_lifecycle_dry_run(capsys, monkeypatch):
     lines = capsys.readouterr().out.splitlines()
     assert len(lines) == 5
     assert lines[1:] == [
-        f"vercel board tasks claim {task_id}", f"vercel board reply -- {task_id} Details",
-        f"vercel board tasks complete -- {task_id} Fixed", f"vercel board tasks release {task_id}",
+        f"vercel board tasks claim --as redline-fixer {task_id}", f"vercel board reply --as redline-fixer -- {task_id} Details",
+        f"vercel board tasks complete --as redline-fixer -- {task_id} Fixed", f"vercel board tasks release --as redline-fixer {task_id}",
     ]
 
 

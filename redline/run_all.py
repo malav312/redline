@@ -105,6 +105,7 @@ def main(argv=None):
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--only", action="append", help="rule id(s) to run")
     p.add_argument("--no-finish", action="store_true")
+    p.add_argument("--web-data", type=Path, help="where finish writes the page data (default web/data)")
     a = p.parse_args(argv)
     reuse = a.reuse or a.dry_run
 
@@ -171,7 +172,7 @@ def main(argv=None):
     if not a.no_finish and changes:
         from redline.finish import finish
         out = run_dir / f"{a.sheet.stem.replace('_v0', '')}_v1.dxf"
-        finish(a.sheet, work, run_dir / "changes.json", out)
+        finish(a.sheet, work, run_dir / "changes.json", out, web_data=a.web_data)
         log(f"wrote {out}, response_letter.md and web/data/")
     print(json.dumps({"fixed": fixed, "needs_engineer": len(changes) - fixed, "changes": str(run_dir / "changes.json")}))
 

@@ -54,7 +54,13 @@ def item_box(docs, ids, frame):
 
 def export(base=ROOT / "sheets/plan_v0.dxf", run=ROOT / "runs/plan_v0", out=ROOT / "web/data"):
     changes = read(run / "changes.json")
-    docs = [load(base), load(run / "plan_v1.dxf")]
+    v1 = next(run.glob("*_v1.dxf"))
+    docs = [load(base), load(v1)]
+    out.mkdir(parents=True, exist_ok=True)
+    try:  # image paths in review.json are relative to the page in web/
+        prefix = out.resolve().relative_to((ROOT / "web").resolve()).as_posix()
+    except ValueError:
+        prefix = "data"
     summaries = {i["task_id"]: i for i in read(out / "summary.json")["items"]}
     tasks = {t["task_id"]: t for t in read(run / "tasks.json")}
     frame = draw_pair(docs, out)
@@ -78,13 +84,20 @@ def export(base=ROOT / "sheets/plan_v0.dxf", run=ROOT / "runs/plan_v0", out=ROOT
                       "box": item_box(docs, ids, frame)})
     fixed = sum(i["status"] == "fixed" for i in items)
     review = {"items": items, "counts": {"fixed": fixed, "needs_engineer": len(items) - fixed},
-              "before_image": "data/before.svg", "after_image": "data/after.svg",
+              "before_image": f"{prefix}/before.svg", "after_image": f"{prefix}/after.svg",
+              "dxf": f"{prefix}/{v1.name}", "letter": f"{prefix}/response_letter.md",
+              "sheet": "C-4.1" if "plan_b" in base.name else "C-4.0",
               "aspect": frame.size.x / frame.size.y}
-    for name in ("response_letter.md", "plan_v1.dxf"):
-        copyfile(run / name, out / name)
+    for src in (run / "response_letter.md", v1):
+        copyfile(src, out / src.name)
     (out / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return review
 
 
 if __name__ == "__main__":
-    export()
+    import argparse
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sheet", type=Path, default=ROOT / "sheets/plan_v0.dxf")
+    p.add_argument("--out", type=Path, default=ROOT / "web/data")
+    a = p.parse_args()
+    export(a.sheet, ROOT / "runs" / a.sheet.stem, a.out)

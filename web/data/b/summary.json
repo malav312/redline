@@ -1,0 +1,97 @@
+{
+  "sheet": "plan_b_v0",
+  "counts": {
+    "total": 4,
+    "fixed": 4,
+    "needs_engineer": 0
+  },
+  "items": [
+    {
+      "rule": "MH_SPACING",
+      "delta": 1,
+      "status": "fixed",
+      "changed_ids": [
+        "MH-2A",
+        "SS-2a",
+        "SS-2b",
+        "LBL-SS-2a",
+        "LBL-SS-2b"
+      ],
+      "before": "510 ft",
+      "after": "255 ft",
+      "units": "ft",
+      "clause": "§3.2 Sewer Design – Public ¶3.A, p. 76",
+      "summary": "Added manhole MH-2A at the midpoint of the MH-2 to MH-3 run, splitting the 510.0 ft 8 in main SS-2 into SS-2a and SS-2b at 255.0 ft each (max 400 ft), per §3.2 Sewer Design – Public ¶3.A, p. 76.",
+      "task_id": "msg_9739e7d2-3397-4b64-8ca0-4f72a641d2e7_1",
+      "title": "Maximum manhole spacing",
+      "comment": "Maximum distance between manholes on 8\" mains shall be 400 feet (i.e. SSMH-123 to SSMH-138).",
+      "before_image": "data/before.png",
+      "after_image": "data/after.png",
+      "case": "SPR-0045-2025",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/1d09ea66-210c-43b5-9c64-00ad2b22aa9a?tab=reviews"
+    },
+    {
+      "rule": "ESMT_WIDTH",
+      "delta": 2,
+      "status": "fixed",
+      "changed_ids": [
+        "ESMT-1",
+        "ESMT-1-LBL"
+      ],
+      "before": "25 ft",
+      "after": "30 ft",
+      "units": "ft",
+      "clause": "§3.2 Sewer Design – Public ¶1.B, p. 71",
+      "summary": "Widened sanitary sewer easement ESMT-1 evenly on both sides of SS-4 from 25.0 ft to 30.0 ft (minimum 30 ft for an 8 to 16 in main), and labeled the easement width on the sheet, per §3.2 Sewer Design – Public ¶1.B, p. 71.",
+      "task_id": "msg_a37a6cef-8dd8-4bad-91f2-4423ce13354d_1",
+      "title": "Sanitary sewer easement width",
+      "comment": "The standard width of a City of Raleigh Sanitary Sewer easement is 30'. Increase the width of the easement shown.",
+      "before_image": "data/before.png",
+      "after_image": "data/after.png",
+      "case": "SPR-0074-2022",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/106410d0-26cb-44f8-b1ff-ae3322c554da?tab=reviews"
+    },
+    {
+      "rule": "METER_AT_ROW",
+      "delta": 3,
+      "status": "fixed",
+      "changed_ids": [
+        "M-2"
+      ],
+      "before": "9 ft",
+      "after": "0 ft",
+      "units": "ft",
+      "clause": "§1.5 General Policies And Regulations ¶2.E.9, p. 16",
+      "summary": "Moved water meter M-2 straight across to 1 ft inside the right-of-way line; it is now 0 ft outside the ROW band, within the 2 ft tolerance (§1.5 General Policies And Regulations ¶2.E.9, p. 16).",
+      "task_id": "msg_b7396871-e6de-4d6f-9181-d821a2b96c51_1",
+      "title": "Water meter at the right-of-way",
+      "comment": "Water meters should be in the right of way and behind the sidewalk, The backflow preventer should be on the property, no more than 10' from the meter.",
+      "before_image": "data/before.png",
+      "after_image": "data/after.png",
+      "case": "SPR-0005-2022",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/e112063b-27e2-4857-b3a5-a580284e647e?tab=reviews"
+    },
+    {
+      "rule": "PERMIT_BLOCK",
+      "delta": 4,
+      "status": "fixed",
+      "changed_ids": [
+        "STAMP-SEWER"
+      ],
+      "before": "0 match",
+      "after": "1 match",
+      "units": "match",
+      "clause": "Appendix D – Plan Notes and Permit Blocks",
+      "summary": "Added the Raleigh Water public sewer permit block (STAMP-SEWER) on the STAMPS layer, copied word for word from the City's standard text; the check now passes (1 of 1 match), per Appendix D – Plan Notes and Permit Blocks.",
+      "task_id": "msg_430466c0-12a7-4bbf-a44d-5a6624ff89dd_1",
+      "title": "Public sewer permit block on the utility sheet",
+      "comment": "Please add the public sewer permit block to the cover sheet, utility sheet(s) and profile sheet.",
+      "before_image": "data/before.png",
+      "after_image": "data/after.png",
+      "case": "SPR-0084-2024",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/5bbd27aa-9cb8-4f02-9571-de99346b1887?tab=reviews"
+    }
+  ],
+  "before_image": "data/before.png",
+  "after_image": "data/after.png"
+}

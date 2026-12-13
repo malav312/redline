@@ -335,5 +335,8 @@
   },
   "before_image": "data/before.svg",
   "after_image": "data/after.svg",
+  "dxf": "data/plan_v1.dxf",
+  "letter": "data/response_letter.md",
+  "sheet": "C-4.0",
   "aspect": 2.6312711603570333
 }

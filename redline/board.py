@@ -9,6 +9,9 @@ import signal
 import subprocess
 
 _dry_ids = itertools.count(1)
+# Agent actions (claim, reply, complete, release) post as this Board profile, so a
+# thread reads: intake by a person -> claimed by the Droid -> checked result.
+AGENT = os.environ.get("REDLINE_AGENT", "redline-fixer")
 
 
 def _board(*args, dry_run):
@@ -58,22 +61,22 @@ def create_task(channel, title, dry_run=False):
 
 
 def reply(task_id, text, dry_run=False):
-    _board("reply", "--", task_id, text, dry_run=dry_run)
+    _board("reply", "--as", AGENT, "--", task_id, text, dry_run=dry_run)
     return task_id
 
 
 def claim(task_id, dry_run=False):
-    _board("tasks", "claim", task_id, dry_run=dry_run)
+    _board("tasks", "claim", "--as", AGENT, task_id, dry_run=dry_run)
     return task_id
 
 
 def complete(task_id, text, dry_run=False):
-    _board("tasks", "complete", "--", task_id, text, dry_run=dry_run)
+    _board("tasks", "complete", "--as", AGENT, "--", task_id, text, dry_run=dry_run)
     return task_id
 
 
 def release(task_id, dry_run=False):
-    _board("tasks", "release", task_id, dry_run=dry_run)
+    _board("tasks", "release", "--as", AGENT, task_id, dry_run=dry_run)
     return task_id
 
 

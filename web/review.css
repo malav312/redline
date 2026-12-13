@@ -20,6 +20,10 @@ button { font: inherit; cursor: pointer }
 .mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700 }
 .crumbs { display: flex; gap: 8px; color: var(--muted); font-size: 13px; min-width: 0 }
 .crumbs span + span::before { content: "/"; margin-right: 8px; color: #b8b8b2 }
+.sheets { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font: 12px var(--mono) }
+.sheets a { padding: 4px 10px; color: var(--muted); text-decoration: none }
+.sheets a + a { border-left: 1px solid var(--line) }
+.sheets a[aria-current="page"] { background: var(--text); color: #fff }
 .top-right { margin-left: auto; display: flex; gap: 8px }
 .primary, .secondary, .ghost { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; font-weight: 550; font-size: 13px; text-decoration: none; border: 1px solid transparent }
 .primary { background: var(--text); color: #fff }

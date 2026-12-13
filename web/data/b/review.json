@@ -1,0 +1,237 @@
+{
+  "items": [
+    {
+      "rule": "MH_SPACING",
+      "delta": 1,
+      "status": "fixed",
+      "changed_ids": [
+        "MH-2A",
+        "SS-2a",
+        "SS-2b",
+        "LBL-SS-2a",
+        "LBL-SS-2b"
+      ],
+      "before": {
+        "rule": "MH_SPACING",
+        "status": "fail",
+        "measured": 510.0,
+        "limit": 400,
+        "units": "ft",
+        "clause": "§3.2 Sewer Design – Public ¶3.A, p. 76",
+        "entity_ids": [
+          "MH-2",
+          "MH-3",
+          "SS-2"
+        ],
+        "message": "MH-2 to MH-3 is 510.0 ft along the 8 in main; max 400 ft."
+      },
+      "after": {
+        "rule": "MH_SPACING",
+        "status": "pass",
+        "measured": 255,
+        "limit": 400,
+        "units": "ft",
+        "clause": "§3.2 Sewer Design – Public ¶3.A, p. 76",
+        "entity_ids": [
+          "MH-2",
+          "MH-2A",
+          "SS-2a"
+        ],
+        "message": "MH-2 to MH-2A is 255.0 ft along the 8 in main; max 400 ft."
+      },
+      "units": "ft",
+      "clause": "§3.2 Sewer Design – Public ¶3.A, p. 76",
+      "summary": "Added manhole MH-2A at the midpoint of the MH-2 to MH-3 run, splitting the 510.0 ft 8 in main SS-2 into SS-2a and SS-2b at 255.0 ft each (max 400 ft), per §3.2 Sewer Design – Public ¶3.A, p. 76.",
+      "task_id": "msg_9739e7d2-3397-4b64-8ca0-4f72a641d2e7_1",
+      "title": "Maximum manhole spacing",
+      "task_title": "MH-2 to MH-3 is 510.0 ft along the 8 in main; max 400 ft.",
+      "comment": "Maximum distance between manholes on 8\" mains shall be 400 feet (i.e. SSMH-123 to SSMH-138).",
+      "case": "SPR-0045-2025",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/1d09ea66-210c-43b5-9c64-00ad2b22aa9a?tab=reviews",
+      "script": "import math\nimport re\n\nfrom redline.sheet import by_layer, find, get_tag, set_tag\n\nLF_RE = re.compile(r'(\\d+(?:\\.\\d+)?)\\s*LF')\nMH_LABEL_RE = re.compile(r'^\\s*MH-2\\b')\n\n\ndef _xy(p):\n    return (float(p[0]), float(p[1]))\n\n\ndef _length(pts):\n    return sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))\n\n\ndef _dedupe(pts):\n    out = []\n    for p in pts:\n        if not out or math.dist(out[-1], p) > 1e-9:\n            out.append(p)\n    return out\n\n\ndef _split(pts, d):\n    acc = 0.0\n    for i in range(len(pts) - 1):\n        a, b = pts[i], pts[i + 1]\n        seg_len = math.dist(a, b)\n        if seg_len > 0 and acc + seg_len >= d:\n            t = (d - acc) / seg_len\n            m = (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))\n            return _dedupe(pts[:i + 1] + [m]), _dedupe([m] + pts[i + 1:]), m\n        acc += seg_len\n    return pts, [pts[-1]], pts[-1]\n\n\ndef _is_text(t):\n    return t.dxftype() in ('TEXT', 'MTEXT')\n\n\ndef _get_text(t):\n    return t.dxf.text if t.dxftype() == 'TEXT' else t.text\n\n\ndef _set_text(t, s):\n    if t.dxftype() == 'TEXT':\n        t.dxf.text = s\n    else:\n        t.text = s\n\n\ndef _pos(t):\n    if t.dxftype() == 'TEXT':\n        return _xy(t.get_placement()[1])\n    return _xy(t.dxf.insert)\n\n\ndef _move_to(t, p):\n    cur = _pos(t)\n    t.translate(p[0] - cur[0], p[1] - cur[1], 0)\n\n\ndef _with_length(text, length):\n    m = LF_RE.search(text)\n    num = m.group(1)\n    dec = len(num.split('.')[1]) if '.' in num else 0\n    return text[:m.start(1)] + f'{length:.{dec}f}' + text[m.end(1):]\n\n\ndef _relabel(t, src_tag, old, new, new_id, keep_id):\n    tag = {k: (new if v == old else v) for k, v in src_tag.items()}\n    if not keep_id or 'id' not in tag:\n        tag['id'] = new_id\n    set_tag(t, **tag)\n    return tag['id']\n\n\ndef _find_pipe_label(doc, total, near):\n    cands = []\n    for t in by_layer(doc, 'ANNO'):\n        if not _is_text(t):\n            continue\n        m = LF_RE.search(_get_text(t))\n        if not m:\n            continue\n        tagged = 'SS-2' in get_tag(t).values()\n        length_match = abs(float(m.group(1)) - total) <= 1.0\n        cands.append((not tagged, not length_match, math.dist(_pos(t), near), t))\n    if not cands:\n        return None\n    return min(cands, key=lambda c: c[:3])[3]\n\n\ndef _find_mh_label(doc, near):\n    cands = [t for t in by_layer(doc, 'ANNO') if _is_text(t) and MH_LABEL_RE.search(_get_text(t))]\n    if not cands:\n        return None\n    return min(cands, key=lambda t: math.dist(_pos(t), near))\n\n\ndef apply(doc):\n    msp = doc.modelspace()\n    seg = find(doc, 'SS-2')\n    mh2 = find(doc, 'MH-2')\n    if seg is None or mh2 is None:\n        raise RuntimeError('SS-2 or MH-2 not found')\n    seg_tag = get_tag(seg)\n    mh2_xy = _xy(mh2.dxf.insert)\n\n    pts = _dedupe([_xy(p) for p in seg.get_points('xy')])\n    if math.dist(pts[0], mh2_xy) > math.dist(pts[-1], mh2_xy):\n        pts.reverse()\n    total = _length(pts)\n    pts_a, pts_b, mid = _split(pts, total / 2)\n    len_a, len_b = _length(pts_a), _length(pts_b)\n    changed = []\n\n    mh_attrs = {k: mh2.dxf.get(k) for k in ('layer', 'xscale', 'yscale', 'zscale', 'rotation', 'color', 'linetype', 'lineweight') if mh2.dxf.hasattr(k)}\n    new_mh = msp.add_blockref(mh2.dxf.name, (mid[0], mid[1], mh2.dxf.insert.z), dxfattribs=mh_attrs)\n    set_tag(new_mh, id='MH-2A')\n    changed.append('MH-2A')\n\n    for sid, frm, to, p in (('SS-2a', 'MH-2', 'MH-2A', pts_a), ('SS-2b', 'MH-2A', 'MH-3', pts_b)):\n        s = seg.copy()\n        msp.add_entity(s)\n        s.set_points(p, format='xy')\n        tag = dict(seg_tag)\n        tag.update({'id': sid, 'from': frm, 'to': to})\n        set_tag(s, **tag)\n        changed.append(sid)\n\n    label = _find_pipe_label(doc, total, mid)\n    if label is not None:\n        label_tag = get_tag(label)\n        lp = _pos(label)\n        offset = (lp[0] - mid[0], lp[1] - mid[1])\n        original = _get_text(label)\n        label_b = label.copy()\n        msp.add_entity(label_b)\n        for t, sid, p, length, keep in ((label, 'SS-2a', pts_a, len_a, True), (label_b, 'SS-2b', pts_b, len_b, False)):\n            _set_text(t, _with_length(original, length))\n            m = _split(p, _length(p) / 2)[2]\n            _move_to(t, (m[0] + offset[0], m[1] + offset[1]))\n            changed.append(_relabel(t, label_tag, 'SS-2', sid, 'LBL-' + sid, keep))\n\n    mh_label = _find_mh_label(doc, mh2_xy)\n    if mh_label is not None:\n        mh_label_tag = get_tag(mh_label)\n        mp = _pos(mh_label)\n        new_label = mh_label.copy()\n        msp.add_entity(new_label)\n        _set_text(new_label, 'MH-2A')\n        _move_to(new_label, (mid[0] + mp[0] - mh2_xy[0], mid[1] + mp[1] - mh2_xy[1]))\n        changed.append(_relabel(new_label, mh_label_tag, 'MH-2', 'MH-2A', 'LBL-MH-2A', False))\n\n    msp.delete_entity(seg)\n    return changed\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.22628377588021986,
+        0.4015081563558018,
+        0.5339220961515966,
+        0.44571264870248667
+      ]
+    },
+    {
+      "rule": "ESMT_WIDTH",
+      "delta": 2,
+      "status": "fixed",
+      "changed_ids": [
+        "ESMT-1",
+        "ESMT-1-LBL"
+      ],
+      "before": {
+        "rule": "ESMT_WIDTH",
+        "status": "fail",
+        "measured": 25.0,
+        "limit": 30,
+        "units": "ft",
+        "clause": "§3.2 Sewer Design – Public ¶1.B, p. 71",
+        "entity_ids": [
+          "ESMT-1",
+          "SS-4"
+        ],
+        "message": "ESMT-1 is 25.0 ft wide across SS-4; min 30 ft."
+      },
+      "after": {
+        "rule": "ESMT_WIDTH",
+        "status": "pass",
+        "measured": 30,
+        "limit": 30,
+        "units": "ft",
+        "clause": "§3.2 Sewer Design – Public ¶1.B, p. 71",
+        "entity_ids": [
+          "ESMT-1",
+          "SS-4"
+        ],
+        "message": "ESMT-1 is 30.0 ft wide across SS-4; min 30 ft."
+      },
+      "units": "ft",
+      "clause": "§3.2 Sewer Design – Public ¶1.B, p. 71",
+      "summary": "Widened sanitary sewer easement ESMT-1 evenly on both sides of SS-4 from 25.0 ft to 30.0 ft (minimum 30 ft for an 8 to 16 in main), and labeled the easement width on the sheet, per §3.2 Sewer Design – Public ¶1.B, p. 71.",
+      "task_id": "msg_a37a6cef-8dd8-4bad-91f2-4423ce13354d_1",
+      "title": "Sanitary sewer easement width",
+      "task_title": "Callout proposed easement width on C18",
+      "comment": "The standard width of a City of Raleigh Sanitary Sewer easement is 30'. Increase the width of the easement shown.",
+      "case": "SPR-0074-2022",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/106410d0-26cb-44f8-b1ff-ae3322c554da?tab=reviews",
+      "script": "import math\nimport re\n\nfrom ezdxf.enums import TextEntityAlignment\n\nfrom redline.sheet import by_layer, find, get_tag, set_tag\n\nHALF_FT = 15.0\nLABEL_ID = 'ESMT-1-LBL'\n\n\ndef _text_of(e):\n    if e.dxftype() == 'TEXT':\n        return e.dxf.text\n    if e.dxftype() == 'MTEXT':\n        return e.text\n    return None\n\n\ndef _set_text(e, s):\n    if e.dxftype() == 'TEXT':\n        e.dxf.text = s\n    else:\n        e.text = s\n\n\ndef apply(doc):\n    esmt = find(doc, 'ESMT-1')\n    pipe = find(doc, 'SS-4')\n    if esmt is None or pipe is None:\n        raise ValueError('ESMT-1 or SS-4 not found')\n    pts = [(p[0], p[1]) for p in pipe.get_points('xy')]\n    ax, ay = pts[0]\n    bx, by = pts[-1]\n    length = math.hypot(bx - ax, by - ay)\n    if length == 0:\n        raise ValueError('SS-4 has zero length')\n    ux, uy = (bx - ax) / length, (by - ay) / length\n    nx, ny = -uy, ux\n\n    # Offsets are measured perpendicular to SS-4 so each edge ends up at least 15 ft from the main.\n    verts = list(esmt.get_points('xyseb'))\n    proj = [((v[0] - ax) * ux + (v[1] - ay) * uy, (v[0] - ax) * nx + (v[1] - ay) * ny) for v in verts]\n    lo = min(t for _, t in proj)\n    hi = max(t for _, t in proj)\n    new_lo = min(lo, -HALF_FT)\n    new_hi = max(hi, HALF_FT)\n    scale = (new_hi - new_lo) / (hi - lo) if hi > lo else 1.0\n    new_verts = []\n    for v, (s, t) in zip(verts, proj):\n        t2 = new_lo + (t - lo) * scale\n        new_verts.append((ax + s * ux + t2 * nx, ay + s * uy + t2 * ny, v[2], v[3], v[4]))\n    closed = esmt.closed\n    esmt.set_points(new_verts, format='xyseb')\n    esmt.closed = closed\n    changed = ['ESMT-1']\n\n    width = new_hi - new_lo\n    w = f'{width:.0f}' if abs(width - round(width)) < 0.05 else f'{width:.1f}'\n    label = f\"{w}' SS ESMT\"\n\n    if 'ANNO' not in doc.layers:\n        doc.layers.add('ANNO')\n    for e in by_layer(doc, 'ANNO'):\n        s = _text_of(e)\n        if s is None:\n            continue\n        tag = get_tag(e)\n        if 'ESMT' not in tag.get('id', '').upper() and not re.search(r'ESMT|EASEMENT', s.upper()):\n            continue\n        new_s, n = re.subn(r\"\\d+(?:\\.\\d+)?\\s*(?:'|-?FT\\b)\", f\"{w}'\", s, count=1, flags=re.I)\n        _set_text(e, new_s if n else f\"{w}' {s}\")\n        tag.setdefault('id', LABEL_ID)\n        set_tag(e, **tag)\n        changed.append(tag['id'])\n        return changed\n\n    s_vals = [s for s, _ in proj]\n    s_mid = (min(s_vals) + max(s_vals)) / 2\n    heights = [e.dxf.height for e in by_layer(doc, 'ANNO') if e.dxftype() == 'TEXT']\n    h = heights[0] if heights else 2.5\n    t_lbl = new_hi - h\n    x = ax + s_mid * ux + t_lbl * nx\n    y = ay + s_mid * uy + t_lbl * ny\n    ang = math.degrees(math.atan2(uy, ux))\n    if ang > 90:\n        ang -= 180\n    elif ang <= -90:\n        ang += 180\n    txt = doc.modelspace().add_text(label, height=h, dxfattribs={'layer': 'ANNO', 'rotation': ang})\n    txt.set_placement((x, y), align=TextEntityAlignment.MIDDLE_CENTER)\n    set_tag(txt, id=LABEL_ID)\n    changed.append(LABEL_ID)\n    return changed\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.6327640659726284,
+        0.4415204678362573,
+        0.659667797403205,
+        0.8893505694059711
+      ]
+    },
+    {
+      "rule": "METER_AT_ROW",
+      "delta": 3,
+      "status": "fixed",
+      "changed_ids": [
+        "M-2"
+      ],
+      "before": {
+        "rule": "METER_AT_ROW",
+        "status": "fail",
+        "measured": 9.0,
+        "limit": 2,
+        "units": "ft",
+        "clause": "§1.5 General Policies And Regulations ¶2.E.9, p. 16",
+        "entity_ids": [
+          "M-2"
+        ],
+        "message": "M-2 is 9 ft outside the ROW band; tolerance 2 ft."
+      },
+      "after": {
+        "rule": "METER_AT_ROW",
+        "status": "pass",
+        "measured": 0,
+        "limit": 2,
+        "units": "ft",
+        "clause": "§1.5 General Policies And Regulations ¶2.E.9, p. 16",
+        "entity_ids": [
+          "M-2"
+        ],
+        "message": "M-2 is 0 ft outside the ROW band; tolerance 2 ft."
+      },
+      "units": "ft",
+      "clause": "§1.5 General Policies And Regulations ¶2.E.9, p. 16",
+      "summary": "Moved water meter M-2 straight across to 1 ft inside the right-of-way line; it is now 0 ft outside the ROW band, within the 2 ft tolerance (§1.5 General Policies And Regulations ¶2.E.9, p. 16).",
+      "task_id": "msg_b7396871-e6de-4d6f-9181-d821a2b96c51_1",
+      "title": "Water meter at the right-of-way",
+      "task_title": "Water meter needs to be located in the ROW and not at the ROW.",
+      "comment": "Water meters should be in the right of way and behind the sidewalk, The backflow preventer should be on the property, no more than 10' from the meter.",
+      "case": "SPR-0005-2022",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/e112063b-27e2-4857-b3a5-a580284e647e?tab=reviews",
+      "script": "from redline.sheet import find, by_layer, get_tag\n\nROW_SOUTH = 0.0\nROW_NORTH = 60.0\n# Set the meter 1 ft inside the ROW line: the City asks for meters in the ROW, not on its edge.\nINSET = 1.0\n\n\ndef apply(doc):\n    meter = find(doc, \"M-2\")\n    if meter is None:\n        raise ValueError(\"M-2 not found\")\n    x, y, z = meter.dxf.insert\n    if y > ROW_NORTH:\n        new_y = ROW_NORTH - INSET\n    elif y < ROW_SOUTH:\n        new_y = ROW_SOUTH + INSET\n    else:\n        return []\n    dy = new_y - y\n    meter.dxf.insert = (x, new_y, z)\n    changed = [\"M-2\"]\n\n    for t in by_layer(doc, \"ANNO\"):\n        if t.dxftype() != \"TEXT\":\n            continue\n        tag = get_tag(t)\n        if tag.get(\"id\") == \"M-2\" or \"M-2\" in t.dxf.text.split():\n            ix, iy, iz = t.dxf.insert\n            t.dxf.insert = (ix, iy + dy, iz)\n            if t.dxf.hasattr(\"align_point\"):\n                ax, ay, az = t.dxf.align_point\n                t.dxf.align_point = (ax, ay + dy, az)\n            if tag.get(\"id\"):\n                changed.append(tag[\"id\"])\n    return changed\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.1809568370569657,
+        0.3314866112650046,
+        0.1932389753187507,
+        0.3791935980301631
+      ]
+    },
+    {
+      "rule": "PERMIT_BLOCK",
+      "delta": 4,
+      "status": "fixed",
+      "changed_ids": [
+        "STAMP-SEWER"
+      ],
+      "before": {
+        "rule": "PERMIT_BLOCK",
+        "status": "fail",
+        "measured": 0,
+        "limit": 1,
+        "units": "match",
+        "clause": "Appendix D – Plan Notes and Permit Blocks",
+        "entity_ids": [
+          "STAMP-SEWER"
+        ],
+        "message": "STAMPS does not match reference/public_sewer_stamp.txt."
+      },
+      "after": {
+        "rule": "PERMIT_BLOCK",
+        "status": "pass",
+        "measured": 1,
+        "limit": 1,
+        "units": "match",
+        "clause": "Appendix D – Plan Notes and Permit Blocks",
+        "entity_ids": [
+          "STAMP-SEWER"
+        ],
+        "message": "STAMPS matches reference/public_sewer_stamp.txt."
+      },
+      "units": "match",
+      "clause": "Appendix D – Plan Notes and Permit Blocks",
+      "summary": "Added the Raleigh Water public sewer permit block (STAMP-SEWER) on the STAMPS layer, copied word for word from the City's standard text; the check now passes (1 of 1 match), per Appendix D – Plan Notes and Permit Blocks.",
+      "task_id": "msg_430466c0-12a7-4bbf-a44d-5a6624ff89dd_1",
+      "title": "Public sewer permit block on the utility sheet",
+      "task_title": "Add permit blocks to C4.00",
+      "comment": "Please add the public sewer permit block to the cover sheet, utility sheet(s) and profile sheet.",
+      "case": "SPR-0084-2024",
+      "source": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/plan/5bbd27aa-9cb8-4f02-9571-de99346b1887?tab=reviews",
+      "script": "from redline.sheet import find, by_layer, set_tag\n\nLINES = [\n    'Public',\n    'Sewer Collection / Extension System',\n    \"Raleigh Water consents to the connection and extension of the City's public\",\n    'sewer system as shown on this plan. The material and construction methods',\n    'used for this project shall conform to the standards and specifications of the',\n    'Raleigh Water Handbook.',\n    'Raleigh Water Permit #',\n    '_________________________________________',\n    'JAN2025',\n]\nTEXT = chr(10).join(LINES)\n\n\ndef apply(doc):\n    msp = doc.modelspace()\n    stamp = find(doc, 'STAMP-SEWER')\n    if stamp is not None and stamp.dxftype() == 'MTEXT':\n        stamp.text = TEXT\n        stamp.dxf.layer = 'STAMPS'\n        return ['STAMP-SEWER']\n\n    others = [e for e in by_layer(doc, 'STAMPS') if e.dxftype() == 'MTEXT']\n    if others:\n        ref = min(others, key=lambda e: e.dxf.insert.y)\n        h = ref.dxf.get('char_height', 2.5) or 2.5\n        n = len(ref.plain_text().splitlines()) + 2\n        x = ref.dxf.insert.x\n        y = ref.dxf.insert.y - h * 1.7 * n\n        w = ref.dxf.get('width', 0) or h * 0.6 * 80\n        attach = ref.dxf.get('attachment_point', 1)\n    else:\n        xs, ys = [], []\n        for e in by_layer(doc, 'TITLE'):\n            if e.dxftype() == 'LINE':\n                xs += [e.dxf.start.x, e.dxf.end.x]\n                ys += [e.dxf.start.y, e.dxf.end.y]\n        h = 2.5\n        w = h * 0.6 * 80\n        attach = 1\n        if xs:\n            x = max(xs) - w - 10\n            y = max(ys) - 10\n        else:\n            x, y = 0.0, -20.0\n\n    mt = msp.add_mtext(TEXT, dxfattribs={\n        'layer': 'STAMPS',\n        'char_height': h,\n        'width': w,\n        'insert': (x, y),\n        'attachment_point': attach,\n    })\n    set_tag(mt, id='STAMP-SEWER')\n    return ['STAMP-SEWER']\n",
+      "needs_engineer": null,
+      "verdict": {
+        "accepted": true,
+        "regressions": 0
+      },
+      "box": [
+        0.03327874605216984,
+        0.47229916897506924,
+        0.11282021289039652,
+        0.5532406445135601
+      ]
+    }
+  ],
+  "counts": {
+    "fixed": 4,
+    "needs_engineer": 0
+  },
+  "before_image": "data/b/before.svg",
+  "after_image": "data/b/after.svg",
+  "dxf": "data/b/plan_b_v1.dxf",
+  "letter": "data/b/response_letter.md",
+  "sheet": "C-4.1",
+  "aspect": 2.6312711603570333
+}

@@ -4,7 +4,9 @@
 import { mountReplay } from "./replay.js";
 
 const $ = (s, el = document) => el.querySelector(s);
-const KEY = "redline-review-v1";
+const SHEET = new URLSearchParams(location.search).get("sheet") === "b" ? "b" : "a";
+const BASE = SHEET === "b" ? "data/b/" : "data/";
+const KEY = "redline-review-v1-" + SHEET;
 const ENGINEER_OPTIONS = [
   { id: "redesign", label: "Shift WM-1 to 10 ft", detail: "Revise the water main alignment away from SS-2 to meet 10 ft; the storm culvert stays.",
     letter: "Engineer will revise the WM-1 alignment to provide the 10 ft minimum horizontal separation from SS-2; revised sheet to follow." },
@@ -57,6 +59,7 @@ function renderList() {
   const n = decided();
   $("#n-reviewed").textContent = `${n}/${items.length}`;
   $("#inbox-count").textContent = `${items.length - n} open`;
+  $("#step-review").classList.toggle("done", n === items.length);
   $("#step-review").classList.toggle("done", n === items.length);
   $("#build").disabled = n !== items.length;
 }
@@ -161,7 +164,7 @@ function select(i) {
 }
 
 function letter() {
-  const lines = ["# Response to City comments: sheet C-4.0, round 1", "", `Prepared ${new Date().toLocaleDateString()} with Redline. Every change below was checked against the Raleigh Public Utilities Handbook limits.`, ""];
+  const lines = [`# Response to City comments: sheet ${review.sheet || "C-4.0"}, round 1`, "", `Prepared ${new Date().toLocaleDateString()} with Redline. Every change below was checked against the Raleigh Public Utilities Handbook limits.`, ""];
   items.forEach((it) => {
     const c = change(it), d = state[it.delta];
     lines.push(`## Δ${it.delta} ${it.title}`, `> City comment: ${it.comment}`, "");
@@ -185,8 +188,8 @@ function build() {
   const url = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
   main.replaceChildren(el("div", "d-head", `<div class="d-title"><h1>Resubmittal ready</h1><span class="pill accepted">${accepted} fixes accepted · ${items.length - accepted} decided or open</span></div>
       <p class="muted">The response letter is written from your decisions. The revised sheet has the Droid fixes with numbered revision clouds.</p>`),
-    el("section", "block", `<div class="buttons"><a class="primary" href="${url}" download="C-4.0_response_letter.md">Download response letter</a>
-      <a class="secondary" href="data/plan_v1.dxf" download="C-4.0_rev1.dxf">Download revised sheet (DXF)</a></div>`),
+    el("section", "block", `<div class="buttons"><a class="primary" href="${url}" download="${review.sheet || "C-4.0"}_response_letter.md">Download response letter</a>
+      <a class="secondary" href="${review.dxf || "data/plan_v1.dxf"}" download="${review.sheet || "C-4.0"}_rev1.dxf">Download revised sheet (DXF)</a></div>`),
     el("section", "block letter", `<pre>${esc(text)}</pre>`));
   $("#step-submit").classList.add("done");
   items.forEach((_, i) => $("#list").children[i]?.querySelector(".row")?.setAttribute("aria-current", "false"));
@@ -201,10 +204,13 @@ document.addEventListener("keydown", (e) => {
 });
 
 async function main() {
-  review = await (await fetch("data/review.json", { cache: "no-cache" })).json();
+  review = await (await fetch(BASE + "review.json", { cache: "no-cache" })).json();
   items = review.items;
   state = load();
   $("#n-suggest").textContent = review.counts.fixed;
+  $("#n-comments").textContent = items.length;
+  $("#crumb-sheet").textContent = "Sheet " + (review.sheet || "C-4.0");
+  $("#sheet-" + SHEET).setAttribute("aria-current", "page");
   $("#build").onclick = build;
   $("#reset").onclick = () => { state = {}; save(); $("#step-submit").classList.remove("done"); select(0); };
   mountReplay($("#how"), review);
