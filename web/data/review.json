@@ -322,10 +322,10 @@
       "needs_engineer": "WM-1 is 6.0 ft from sewer main SS-2, and Standard Utility Notes 2.b requires at least 10 ft of horizontal separation. Near the existing storm culvert EX-STORM-1, which cannot be moved, do you want to shift WM-1 away from SS-2 to get 10 ft (and if so, which way and how far, given the 5 ft minimum between the water main and the storm structure), or keep the 6 ft spacing and use an approved alternative (for example, ductile iron pipe or added vertical separation)?",
       "verdict": null,
       "box": [
-        0.03327874605216984,
-        0.37611572791628195,
-        0.68598666510703,
-        0.4332102185287781
+        0.3812726634694116,
+        0.35226223453370265,
+        0.44326821850508824,
+        0.41381963681132655
       ]
     }
   ],

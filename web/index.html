@@ -2,63 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Redline · Raleigh utility plan review</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redline · Review City comments on sheet C-4.0</title>
+  <link rel="stylesheet" href="review.css">
+  <script type="module" src="review.js"></script>
 </head>
 <body>
-<header><div class="wrap mast"><strong class="brand"><i aria-hidden="true">∆</i> Redline</strong><span class="mono">RALEIGH, NC</span></div></header>
-<main class="wrap">
-  <section class="intro">
-    <div><p class="eyebrow">Public utilities / Plan review</p><h1>Utility plan review<span>.</span></h1>
-    <p>City plan-review redlines, fixed by agents, checked by code, signed by an engineer.</p></div>
-    <nav aria-label="Download review files"><button type="button" id="play-review" class="play-review" disabled>▶ Play the review</button><a href="3d.html" class="link-3d">Explore in 3D</a><a href="data/plan_v1.dxf" download>↓ Revised DXF</a><a href="data/response_letter.md" download>↓ Response letter</a></nav>
-  </section>
-  <div class="workspace">
-    <section class="drawing panel" aria-labelledby="sheet-heading">
-      <div class="panel-head"><h2 id="sheet-heading">Sheet comparison</h2><span class="sheet-id mono">C-4.0</span></div>
-      <div id="viewer">
-        <div class="layer"><img id="before" alt="Original Raleigh utility plan"></div>
-        <div class="layer revised"><img id="after" alt="Revised utility plan with numbered revision clouds"></div>
-        <div id="outline" hidden></div>
-        <div class="divider" id="divider" role="slider" tabindex="0" aria-label="Original plan visible on the left" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><b aria-hidden="true">‹ ›</b></div>
-      </div>
-      <div class="toolbar"><div class="legend"><span>Before</span><span>After</span></div>
-        <div class="tools"><button id="minus" aria-label="Zoom out">−</button><output id="zoom">100%</output><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
-      <p class="hint">Drag the divider to compare. Drag the sheet to pan.</p>
-    </section>
-    <section class="register panel" aria-labelledby="review-heading"><div class="panel-head"><div><h2 id="review-heading">Review comments</h2><p id="counts" role="status">Loading review…</p></div></div>
-    <div id="items"></div></section>
+  <header class="top">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">R</span>Redline</a>
+    <nav class="crumbs" aria-label="Location"><span>Townhome site</span><span>Sheet C-4.0</span><span>City review · round 1</span></nav>
+    <div class="top-right">
+      <button type="button" class="ghost" id="how">How the Droids did this</button>
+      <button type="button" class="primary" id="build" disabled>Build resubmittal</button>
+    </div>
+  </header>
+
+  <div class="steps" role="list" aria-label="Progress">
+    <div role="listitem" class="step done"><b>6</b> City comments received</div>
+    <div role="listitem" class="step done"><b id="n-suggest">5</b> fixes suggested by Droids</div>
+    <div role="listitem" class="step" id="step-review"><b id="n-reviewed">0/6</b> reviewed by you</div>
+    <div role="listitem" class="step" id="step-submit">Resubmittal</div>
   </div>
-  <section class="workflow"><h2>How it works</h2><ol>
-    <li><strong>Vercel Board</strong><span>Each redline becomes a task.</span></li>
-    <li><strong>Factory Droid</strong><span>Writes an ezdxf fix for the plan.</span></li>
-    <li><strong>Vercel Sandbox</strong><span>Re-runs every check on the edit.</span></li>
-    <li><strong>Licensed engineer</strong><span>Resolves design questions and signs.</span></li>
-  </ol></section>
-</main>
-<footer><div class="wrap">Synthetic sheet; not for construction. Rules from the City of Raleigh Public Utilities Handbook.</div></footer>
-<template id="card">
-  <article><div class="card-meta"><span class="delta"></span><span class="status"></span></div>
-    <h3><button class="locate"></button></h3>
-    <blockquote></blockquote><a class="case" target="_blank" rel="noopener noreferrer"></a>
-    <p class="measure"></p><p class="clause"></p><p class="verdict"></p>
-    <details><summary>Show the Droid’s script</summary><p class="response"></p><pre tabindex="0"><code></code></pre></details>
-    <div class="decision"><p class="question"></p><button class="approve">Approve as engineer</button><small>Demo sign-off only. Saved in this browser. Nothing is sent.</small></div>
-  </article>
-</template>
-<script type="module">
-  import { mountReplay } from "./replay.js";
-  const button = document.querySelector("#play-review");
-  try {
-    const response = await fetch("./data/review.json");
-    if (!response.ok) throw new Error();
-    mountReplay(button, await response.json());
-    button.disabled = false;
-  } catch {
-    button.textContent = "Replay unavailable";
-  }
-</script>
-</body></html>
+
+  <div class="app">
+    <aside class="inbox" aria-label="City comments">
+      <div class="inbox-head">
+        <h2>City comments</h2>
+        <span class="muted" id="inbox-count"></span>
+      </div>
+      <ol id="list"></ol>
+      <div class="inbox-foot">
+        <p>You are the engineer of record. Accept or reject each Droid fix, decide what the Droid could not, then build the resubmittal.</p>
+        <p class="keys"><kbd>A</kbd> accept <kbd>R</kbd> reject <kbd>J</kbd>/<kbd>K</kbd> next/previous</p>
+        <button type="button" class="link" id="reset">Start over</button>
+      </div>
+    </aside>
+
+    <main id="detail" tabindex="-1"></main>
+  </div>
+
+  <template id="t-row">
+    <li><button type="button" class="row">
+      <span class="state" aria-hidden="true"></span>
+      <span class="row-main"><span class="row-title"></span><span class="row-sub"></span></span>
+      <span class="delta"></span>
+    </button></li>
+  </template>
+
+  <footer class="foot">Synthetic sheet, not for construction. Comment wording from real City of Raleigh reviews; limits from the Raleigh Public Utilities Handbook. Droid fixes come from our run today: Factory Droids via Vercel AI Gateway, each re-checked in Vercel Sandbox and tracked on Vercel Board. Your decisions stay in this browser.</footer>
+</body>
+</html>

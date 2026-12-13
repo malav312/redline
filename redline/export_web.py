@@ -69,6 +69,8 @@ def export(base=ROOT / "sheets/plan_v0.dxf", run=ROOT / "runs/plan_v0", out=ROOT
             result = read(folder / "verdict.json")
             verdict = {"accepted": result["accepted"], "regressions": len(result["regressions"])}
         ids = (change["changed_ids"] if change["status"] == "fixed" else change["before"]["entity_ids"])
+        if change["rule"] == "WS_SEPARATION" and change["status"] != "fixed":
+            ids = ["EX-STORM-1"]  # the 6 ft pinch point is where WM-1 jogs around the storm culvert
         items.append({**change, "title": summary["title"], "task_title": tasks[tid]["title"],
                       "comment": summary["comment"], "case": summary.get("case"), "source": summary.get("source"),
                       "summary": droid.get("summary"), "script": droid.get("script"),
